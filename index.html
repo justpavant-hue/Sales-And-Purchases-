@@ -599,6 +599,177 @@
     margin-right: 5px;
   }
 
+  /* Classic Telugu Bill-Book Styling (Purchase Only) */
+  .bill-pad {
+    border: 2px solid #1e3a8a;
+    border-radius: 14px;
+    background: #ffffff;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .bill-pad-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-bottom: 1.5px solid #1e3a8a;
+    color: #1e3a8a;
+    font-size: 0.8rem;
+    font-weight: 900;
+  }
+
+  .bill-pad-body {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bill-party-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.3fr;
+    gap: 8px;
+  }
+
+  @media (max-width: 680px) {
+    .bill-party-grid { grid-template-columns: 1fr 1fr; }
+    .bill-party-grid .field-addr { grid-column: 1 / -1; }
+  }
+
+  .pay-mode-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .pay-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+
+  .pay-pill.active-cash { background: #059669; border-color: #059669; color: #fff; }
+  .pay-pill.active-upi { background: #0284c7; border-color: #0284c7; color: #fff; }
+  .pay-pill.active-split { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .pay-pill.active-credit { background: #d97706; border-color: #d97706; color: #fff; }
+
+  .pay-inputs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 480px) {
+    .pay-inputs-grid { grid-template-columns: 1fr; }
+  }
+
+  .full-pay-btn {
+    border: 1px solid #93c5fd;
+    background: #eff6ff;
+    color: #1e40af;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    margin-left: 6px;
+  }
+
+  .bill-table-wrap {
+    overflow-x: auto;
+    border: 1.5px solid #1e3a8a;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 500px;
+  }
+
+  .bill-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 900;
+    padding: 8px 7px;
+    border: 1px solid #93c5fd;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .bill-table td {
+    padding: 7px;
+    border: 1px solid #cbd5e1;
+    vertical-align: middle;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .bill-table tr.editing-row td { background: #fffbeb; }
+  .bill-table .bt-num { text-align: right; white-space: nowrap; }
+  .bill-table .bt-center { text-align: center; white-space: nowrap; }
+
+  .bill-foot-row td {
+    background: #f8fafc;
+    font-weight: 900;
+    color: #1e3a8a;
+    border-top: 1.5px solid #1e3a8a;
+  }
+
+  .bill-foot-bal td { background: #fffbeb; color: #92400e; font-size: 0.88rem; }
+  .bill-foot-bal.settled td { background: #ecfdf5; color: #065f46; }
+
+  .pay-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .pay-tag-cash { background: #d1fae5; color: #065f46; }
+  .pay-tag-upi { background: #e0f2fe; color: #075985; }
+  .pay-tag-split { background: #ede9fe; color: #5b21b6; }
+  .pay-tag-credit { background: #fef3c7; color: #92400e; }
+
+  .party-ledger-card { margin-top: 12px; }
+  .party-row {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 10px 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .party-row:last-child { margin-bottom: 0; }
+  .party-info { min-width: 160px; flex: 1; }
+  .party-title { font-size: 0.88rem; font-weight: 900; color: #1e3a8a; }
+  .party-meta { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+  .party-bal-box { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .party-bal-val { font-size: 0.96rem; font-weight: 900; }
+  .party-bal-due { color: #be123c; }
+  .party-bal-ok { color: #047857; }
+
   /* Running Entries */
   .entry-list { display: flex; flex-direction: column; gap: 8px; }
   .entry-row {
@@ -1057,43 +1228,88 @@
         </div>
       </div>
 
-      <!-- Purchase Entry Form (Party Name, Product, Items, Rate, Total) -->
+      <!-- Purchase Entry Form: Classic Telugu Bill-Book Style -->
       <div id="purFormWrap" style="display:none;">
-        <div class="pur-form">
-          <div class="field field-party">
-            <label for="inputPartyName">Party Name</label>
-            <input type="text" id="inputPartyName" class="input-control" list="partySuggestions" placeholder="e.g., Sri Lakshmi Agencies">
-            <datalist id="partySuggestions"></datalist>
+        <div class="bill-pad">
+          <div class="bill-pad-head">
+            <span>జై శ్రీరామ్</span>
+            <span id="billPadDateLabel">Date: --</span>
           </div>
-          <div class="field field-product">
-            <label for="inputPurProduct">Product</label>
-            <input type="text" id="inputPurProduct" class="input-control" placeholder="e.g., Water 1L / Thums Up">
-          </div>
-          <div class="field">
-            <label for="inputPurItems">Items</label>
-            <input type="number" id="inputPurItems" class="input-control" inputmode="decimal" min="0" step="any" placeholder="0">
-          </div>
-          <div class="field">
-            <label for="inputPurRate">Rate (&#8377;)</label>
-            <div class="input-wrap">
-              <span class="input-prefix">&#8377;</span>
-              <input type="number" id="inputPurRate" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
+          <div class="bill-pad-body">
+            <div class="bill-party-grid">
+              <div class="field">
+                <label for="inputPartyName">పేరు (Party Name)</label>
+                <input type="text" id="inputPartyName" class="input-control" list="partySuggestions" placeholder="Party name">
+                <datalist id="partySuggestions"></datalist>
+              </div>
+              <div class="field">
+                <label for="inputPartyCell">సెల్ (Cell) <span class="opt-tag">(Optional)</span></label>
+                <input type="tel" id="inputPartyCell" class="input-control" inputmode="tel" placeholder="Phone">
+              </div>
+              <div class="field field-addr">
+                <label for="inputPartyAddr">అడ్రస్ (Address) <span class="opt-tag">(Optional)</span></label>
+                <input type="text" id="inputPartyAddr" class="input-control" placeholder="Address">
+              </div>
+            </div>
+
+            <div class="pur-form">
+              <div class="field field-product" style="grid-column: span 2;">
+                <label for="inputPurProduct">వివరము (Product)</label>
+                <input type="text" id="inputPurProduct" class="input-control" placeholder="e.g., Water 1L / Thums Up">
+              </div>
+              <div class="field">
+                <label for="inputPurItems">Items</label>
+                <input type="number" id="inputPurItems" class="input-control" inputmode="decimal" min="0" step="any" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="inputPurRate">రేటు (Rate &#8377;)</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">&#8377;</span>
+                  <input type="number" id="inputPurRate" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
+                </div>
+              </div>
+              <button type="button" class="btn btn-add-purchase btn-add-entry" id="addPurBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span id="addPurBtnText">Add Purchase</span>
+              </button>
+            </div>
+
+            <div style="border-top:1px dashed #cbd5e1;padding-top:8px;">
+              <label style="display:block;font-size:0.72rem;font-weight:800;color:var(--muted);margin-bottom:4px;">Payment / Advance Mode</label>
+              <div class="pay-mode-row" id="purPayModeRow">
+                <button type="button" class="pay-pill active-cash" data-paymode="cash">Cash Payment</button>
+                <button type="button" class="pay-pill" data-paymode="upi">UPI Payment</button>
+                <button type="button" class="pay-pill" data-paymode="split">Split (Cash + UPI)</button>
+                <button type="button" class="pay-pill" data-paymode="credit">Credit / Unpaid</button>
+              </div>
+
+              <div class="pay-inputs-grid" id="purPayInputsGrid">
+                <div class="field" id="purCashField">
+                  <label for="inputPurCash">Cash Paid (&#8377;) <button type="button" class="full-pay-btn" id="purCashFullBtn">Full</button></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">&#8377;</span>
+                    <input type="number" id="inputPurCash" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
+                  </div>
+                </div>
+                <div class="field" id="purUpiField" style="display:none;">
+                  <label for="inputPurUpi">UPI Paid (&#8377;) <button type="button" class="full-pay-btn" id="purUpiFullBtn">Full</button></label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">&#8377;</span>
+                    <input type="number" id="inputPurUpi" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <button type="button" class="btn btn-add-purchase btn-add-entry" id="addPurBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span id="addPurBtnText">Add Purchase</span>
-          </button>
         </div>
 
         <div class="pur-total-preview">
-          <span id="purTotalFormula">Items &times; Rate = Total</span>
-          <strong id="purTotalPreviewVal">&#8377;0.00</strong>
+          <span id="purTotalFormula">Total: &#8377;0.00 &bull; Advance: &#8377;0.00</span>
+          <strong id="purTotalPreviewVal">Bal: &#8377;0.00</strong>
         </div>
         <div class="entry-live-avg">
           <span id="purPreviewWordsText">Zero Rupees Only</span>
-        </div>
-      </div>
+        </div>      </div>
     </div>
 
     <!-- Running Editable List -->
@@ -1105,12 +1321,26 @@
       <div class="entry-list" id="todayEntryList">
         <div class="empty-state">No sales entries for this date yet.</div>
       </div>
+      <div class="bill-table-wrap" id="purBillTableWrap" style="display:none;"></div>
       <div class="grand-total-bar" id="purGrandTotalBar" style="display:none;">
         <div>
           <div class="gt-label">Grand Total (Purchase)</div>
           <div class="gt-sub" id="purGrandTotalSub">0 items &bull; Zero Rupees Only</div>
         </div>
         <div class="gt-value" id="purGrandTotalVal">&#8377;0.00</div>
+      </div>
+    </div>
+
+    <div class="glass section-pad party-ledger-card" id="partyLedgerSection" style="display:none;">
+      <div class="sec-head">
+        <h2>
+          Party Balance Ledger
+          <span class="badge badge-coral" id="partyCountBadge">0</span>
+        </h2>
+        <span class="badge badge-gold" id="totalPendingBalBadge">Pending: &#8377;0.00</span>
+      </div>
+      <div id="partyLedgerList">
+        <div class="empty-state">No party balances yet. Add a Purchase entry with a Party Name above.</div>
       </div>
     </div>
 
@@ -1126,6 +1356,37 @@
     <div class="modal-btns">
       <button type="button" class="mini-btn mini-load" id="modalCancelBtn" style="padding:8px 14px;font-size:0.82rem;">Cancel</button>
       <button type="button" class="mini-btn mini-del" id="modalConfirmBtn" style="padding:8px 14px;font-size:0.82rem;background:#e11d48;color:#fff;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Record Party Payment Modal (Purchase Only) -->
+<div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+  <div class="modal" style="max-width:380px;">
+    <h3 id="payModalTitle">Pay Party Balance</h3>
+    <p id="payModalDesc">Party balance details</p>
+    <div class="pay-mode-row" id="pmModeRow" style="margin-bottom:10px;">
+      <button type="button" class="pay-pill active-cash" data-pmmode="cash">Cash</button>
+      <button type="button" class="pay-pill" data-pmmode="upi">UPI</button>
+      <button type="button" class="pay-pill" data-pmmode="split">Split</button>
+    </div>
+    <div class="pay-inputs-grid" style="margin-bottom:12px;">
+      <div class="field" id="pmCashField">
+        <label for="pmCashInput">Cash (&#8377;)</label>
+        <input type="number" id="pmCashInput" class="input-control" inputmode="decimal" min="0" step="any" placeholder="0">
+      </div>
+      <div class="field" id="pmUpiField" style="display:none;">
+        <label for="pmUpiInput">UPI (&#8377;)</label>
+        <input type="number" id="pmUpiInput" class="input-control" inputmode="decimal" min="0" step="any" placeholder="0">
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:12px;">
+      <label for="pmNoteInput">Note <span class="opt-tag">(Optional)</span></label>
+      <input type="text" id="pmNoteInput" class="input-control" placeholder="e.g., Balance settled">
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="mini-btn mini-load" id="pmCancelBtn" style="padding:8px 14px;font-size:0.82rem;">Cancel</button>
+      <button type="button" class="mini-btn" id="pmSaveBtn" style="padding:8px 14px;font-size:0.82rem;background:linear-gradient(135deg,#059669,#0284c7);color:#fff;">Save Payment</button>
     </div>
   </div>
 </div>
@@ -1214,6 +1475,38 @@
   var elPurGrandTotalBar = document.getElementById("purGrandTotalBar");
   var elPurGrandTotalSub = document.getElementById("purGrandTotalSub");
   var elPurGrandTotalVal = document.getElementById("purGrandTotalVal");
+  var elBillPadDateLabel = document.getElementById("billPadDateLabel");
+  var elInputPartyCell = document.getElementById("inputPartyCell");
+  var elInputPartyAddr = document.getElementById("inputPartyAddr");
+  var elInputPurCash = document.getElementById("inputPurCash");
+  var elInputPurUpi = document.getElementById("inputPurUpi");
+  var elPurCashField = document.getElementById("purCashField");
+  var elPurUpiField = document.getElementById("purUpiField");
+  var elPurPayInputsGrid = document.getElementById("purPayInputsGrid");
+  var elPurPayModeRow = document.getElementById("purPayModeRow");
+  var elPurBillTableWrap = document.getElementById("purBillTableWrap");
+  var elPartyLedgerSection = document.getElementById("partyLedgerSection");
+  var elPartyCountBadge = document.getElementById("partyCountBadge");
+  var elTotalPendingBalBadge = document.getElementById("totalPendingBalBadge");
+  var elPartyLedgerList = document.getElementById("partyLedgerList");
+
+  var elPayModal = document.getElementById("payModal");
+  var elPayModalTitle = document.getElementById("payModalTitle");
+  var elPayModalDesc = document.getElementById("payModalDesc");
+  var elPmModeRow = document.getElementById("pmModeRow");
+  var elPmCashField = document.getElementById("pmCashField");
+  var elPmUpiField = document.getElementById("pmUpiField");
+  var elPmCashInput = document.getElementById("pmCashInput");
+  var elPmUpiInput = document.getElementById("pmUpiInput");
+  var elPmNoteInput = document.getElementById("pmNoteInput");
+  var elPmCancelBtn = document.getElementById("pmCancelBtn");
+  var elPmSaveBtn = document.getElementById("pmSaveBtn");
+
+  var purPayMode = "cash";
+  var pmMode = "cash";
+  var pmTargetParty = "";
+  var PARTY_PAY_KEY = "avg_purchase_sale_party_payments_v1";
+  var partyPayments = loadPartyPayments();
 
   var elSummaryHeading = document.getElementById("summaryHeading");
   var elDayStatusBadge = document.getElementById("dayStatusBadge");
@@ -1474,6 +1767,148 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(daysStore)); } catch (e) {}
   }
 
+  function loadPartyPayments() {
+    try {
+      var raw = localStorage.getItem(PARTY_PAY_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+
+  function savePartyPayments() {
+    try { localStorage.setItem(PARTY_PAY_KEY, JSON.stringify(partyPayments)); } catch (e) {}
+  }
+
+  function setPurPayMode(mode) {
+    purPayMode = mode || "cash";
+    var pills = elPurPayModeRow.querySelectorAll(".pay-pill");
+    for (var i = 0; i < pills.length; i++) {
+      var m = pills[i].getAttribute("data-paymode");
+      pills[i].className = "pay-pill" + (m === purPayMode ? " active-" + m : "");
+    }
+    if (purPayMode === "cash") {
+      elPurPayInputsGrid.style.display = "grid";
+      elPurCashField.style.display = "block";
+      elPurUpiField.style.display = "none";
+      elInputPurUpi.value = "";
+    } else if (purPayMode === "upi") {
+      elPurPayInputsGrid.style.display = "grid";
+      elPurCashField.style.display = "none";
+      elPurUpiField.style.display = "block";
+      elInputPurCash.value = "";
+    } else if (purPayMode === "split") {
+      elPurPayInputsGrid.style.display = "grid";
+      elPurCashField.style.display = "block";
+      elPurUpiField.style.display = "block";
+    } else {
+      elPurPayInputsGrid.style.display = "none";
+      elInputPurCash.value = "";
+      elInputPurUpi.value = "";
+    }
+    renderPreview();
+  }
+
+  function getEntryPaidInfo(item) {
+    var amt = parseNum(item.amount);
+    var mode = typeof item.payMode === "undefined" ? "credit" : item.payMode;
+    var cash = typeof item.payMode === "undefined" ? 0 : parseNum(item.cashPaid);
+    var upi = typeof item.payMode === "undefined" ? 0 : parseNum(item.upiPaid);
+    var paid = cash + upi;
+    return { mode: mode, cash: cash, upi: upi, paid: paid, bal: amt - paid };
+  }
+
+  function renderPartyLedger() {
+    var map = {};
+    var keys = Object.keys(daysStore);
+    for (var i = 0; i < keys.length; i++) {
+      var d = daysStore[keys[i]];
+      if (!d || !Array.isArray(d.purchases)) continue;
+      for (var j = 0; j < d.purchases.length; j++) {
+        var it = d.purchases[j];
+        var pName = (it.party || "").trim();
+        if (!pName) continue;
+        var pk = pName.toLowerCase();
+        if (!map[pk]) map[pk] = { name: pName, cell: "", addr: "", total: 0, cash: 0, upi: 0, count: 0 };
+        if (it.cell) map[pk].cell = it.cell;
+        if (it.addr) map[pk].addr = it.addr;
+        var pi = getEntryPaidInfo(it);
+        map[pk].total += parseNum(it.amount);
+        map[pk].cash += pi.cash;
+        map[pk].upi += pi.upi;
+        map[pk].count += 1;
+      }
+    }
+    for (var k = 0; k < partyPayments.length; k++) {
+      var pp = partyPayments[k];
+      var pn2 = (pp.party || "").trim();
+      if (!pn2) continue;
+      var pk2 = pn2.toLowerCase();
+      if (!map[pk2]) map[pk2] = { name: pn2, cell: "", addr: "", total: 0, cash: 0, upi: 0, count: 0 };
+      map[pk2].cash += parseNum(pp.cash);
+      map[pk2].upi += parseNum(pp.upi);
+    }
+
+    var parties = Object.keys(map).map(function (key) {
+      var r = map[key];
+      r.paid = r.cash + r.upi;
+      r.bal = r.total - r.paid;
+      return r;
+    });
+    parties.sort(function (a, b) { return b.bal - a.bal; });
+
+    elPartyCountBadge.textContent = String(parties.length);
+    var totalDue = 0;
+    for (var x = 0; x < parties.length; x++) {
+      if (parties[x].bal > 0) totalDue += parties[x].bal;
+    }
+    elTotalPendingBalBadge.textContent = "Pending: " + formatINR(totalDue, totalDue % 1 === 0 ? 0 : 2);
+
+    if (parties.length === 0) {
+      elPartyLedgerList.innerHTML = '<div class="empty-state">No party balances yet. Add a Purchase entry with a Party Name above.</div>';
+      return;
+    }
+
+    var html = "";
+    for (var idx = 0; idx < parties.length; idx++) {
+      var pr = parties[idx];
+      var due = pr.bal > 0.009;
+      html += '<div class="party-row"><div class="party-info">';
+      html += '<div class="party-title">' + escapeHTML(pr.name) + '</div>';
+      var contactParts = [];
+      if (pr.cell) contactParts.push("Cell: " + escapeHTML(pr.cell));
+      if (pr.addr) contactParts.push(escapeHTML(pr.addr));
+      if (contactParts.length > 0) html += '<div class="party-meta">' + contactParts.join(" &bull; ") + '</div>';
+      html += '<div class="party-meta">Bill: ' + formatINR(pr.total, pr.total % 1 === 0 ? 0 : 2) + ' &bull; Cash: ' + formatINR(pr.cash, pr.cash % 1 === 0 ? 0 : 2) + ' &bull; UPI: ' + formatINR(pr.upi, pr.upi % 1 === 0 ? 0 : 2) + '</div>';
+      html += '</div><div class="party-bal-box">';
+      html += '<div class="party-bal-val ' + (due ? "party-bal-due" : "party-bal-ok") + '">' + (due ? "Bal: " + formatINR(pr.bal, pr.bal % 1 === 0 ? 0 : 2) : (pr.bal < -0.009 ? "Adv: " + formatINR(Math.abs(pr.bal), 2) : "Settled")) + '</div>';
+      if (due) html += '<button type="button" class="mini-btn mini-close" data-pay-party="' + escapeHTML(pr.name) + '" data-pay-due="' + pr.bal.toFixed(2) + '">Pay Balance</button>';
+      html += '</div></div>';
+    }
+    elPartyLedgerList.innerHTML = html;
+  }
+
+  function openPayModal(partyName, dueAmt) {
+    pmTargetParty = partyName;
+    elPayModalTitle.textContent = "Pay Balance: " + partyName;
+    elPayModalDesc.textContent = "Pending balance: " + formatINR(dueAmt, dueAmt % 1 === 0 ? 0 : 2);
+    elPmNoteInput.value = "";
+    elPmCashInput.value = dueAmt > 0 ? Number(dueAmt.toFixed(2)) : "";
+    elPmUpiInput.value = "";
+    setPmMode("cash");
+    elPayModal.classList.add("open");
+  }
+
+  function setPmMode(mode) {
+    pmMode = mode || "cash";
+    var pills = elPmModeRow.querySelectorAll(".pay-pill");
+    for (var i = 0; i < pills.length; i++) {
+      var m = pills[i].getAttribute("data-pmmode");
+      pills[i].className = "pay-pill" + (m === pmMode ? " active-" + m : "");
+    }
+    elPmCashField.style.display = (pmMode === "cash" || pmMode === "split") ? "block" : "none";
+    elPmUpiField.style.display = (pmMode === "upi" || pmMode === "split") ? "block" : "none";
+  }
+
   function hasDayData(d) {
     if (!d) return false;
     return (Array.isArray(d.sales) && d.sales.length > 0) ||
@@ -1578,6 +2013,11 @@
     elInputPurProduct.value = "";
     elInputPurItems.value = "";
     elInputPurRate.value = "";
+    elInputPartyCell.value = "";
+    elInputPartyAddr.value = "";
+    elInputPurCash.value = "";
+    elInputPurUpi.value = "";
+    setPurPayMode("cash");
     updateFormModeUI();
     renderPreview();
     renderEntryList();
@@ -1607,7 +2047,12 @@
     elInputPurProduct.disabled = isClosed;
     elInputPurItems.disabled = isClosed;
     elInputPurRate.disabled = isClosed;
+    elInputPartyCell.disabled = isClosed;
+    elInputPartyAddr.disabled = isClosed;
+    elInputPurCash.disabled = isClosed;
+    elInputPurUpi.disabled = isClosed;
     elAddPurBtn.disabled = isClosed;
+    elBillPadDateLabel.textContent = "Date: " + formatDisplayDate(selectedDate);
 
     if (isEdit && !isClosed) {
       elEntryHeading.textContent = isSale ? "Edit Sales Entry" : "Edit Purchase Entry";
@@ -1659,6 +2104,12 @@
       elInputPurProduct.value = item.name || "";
       elInputPurItems.value = item.qty || "";
       elInputPurRate.value = rateVal ? Number(rateVal.toFixed(2)) : "";
+      elInputPartyCell.value = item.cell || "";
+      elInputPartyAddr.value = item.addr || "";
+      var piEdit = getEntryPaidInfo(item);
+      setPurPayMode(piEdit.mode);
+      elInputPurCash.value = piEdit.cash > 0 ? Number(piEdit.cash.toFixed(2)) : "";
+      elInputPurUpi.value = piEdit.upi > 0 ? Number(piEdit.upi.toFixed(2)) : "";
     }
     updateFormModeUI();
     renderPreview();
@@ -1677,10 +2128,12 @@
     var pItems = parseNum(elInputPurItems.value);
     var pRate = parseNum(elInputPurRate.value);
     var pTotal = pItems * pRate;
-    elPurTotalFormula.textContent = (pItems > 0 || pRate > 0)
-      ? formatQty(pItems) + " × " + formatINR(pRate, pRate % 1 === 0 ? 0 : 2) + " = Total"
-      : "Items × Rate = Total";
-    elPurTotalPreviewVal.textContent = formatINR(pTotal, pTotal % 1 === 0 ? 0 : 2);
+    var pCash = (purPayMode === "cash" || purPayMode === "split") ? parseNum(elInputPurCash.value) : 0;
+    var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
+    var pPaid = pCash + pUpi;
+    var pBal = pTotal - pPaid;
+    elPurTotalFormula.textContent = "Total: " + formatINR(pTotal, pTotal % 1 === 0 ? 0 : 2) + " • Advance: " + formatINR(pPaid, pPaid % 1 === 0 ? 0 : 2) + (purPayMode === "split" ? " (C:" + formatINR(pCash, 0) + " + U:" + formatINR(pUpi, 0) + ")" : "");
+    elPurTotalPreviewVal.textContent = "Bal: " + formatINR(pBal, pBal % 1 === 0 ? 0 : 2);
     elPurPreviewWordsText.textContent = numberToIndianWords(pTotal);
   }
 
@@ -1693,8 +2146,12 @@
     elClearModeEntriesBtn.style.display = (list.length > 0 && !isClosed) ? "inline-block" : "none";
 
     if (list.length === 0) {
+      elTodayEntryList.style.display = "block";
       elTodayEntryList.innerHTML = '<div class="empty-state">No ' + (isSale ? "sales" : "purchase") + ' entries for ' + escapeHTML(formatShortDate(selectedDate)) + '.</div>';
+      elPurBillTableWrap.style.display = "none";
       elPurGrandTotalBar.style.display = "none";
+      elPartyLedgerSection.style.display = isSale ? "none" : "block";
+      if (!isSale) renderPartyLedger();
       return;
     }
 
@@ -1734,13 +2191,64 @@
       html += '  </div>';
       html += '</div>';
     }
-    elTodayEntryList.innerHTML = html;
-    if (!isSale && list.length > 0) {
+    if (isSale) {
+      elTodayEntryList.style.display = "flex";
+      elTodayEntryList.innerHTML = html;
+      elPurBillTableWrap.style.display = "none";
+      elPurGrandTotalBar.style.display = "none";
+      elPartyLedgerSection.style.display = "none";
+    } else {
+      elTodayEntryList.style.display = "none";
+      elPurBillTableWrap.style.display = "block";
+      elPartyLedgerSection.style.display = "block";
+      var totCash = 0, totUpi = 0;
+      var tHtml = '<table class="bill-table"><thead><tr>';
+      tHtml += '<th style="width:36px;">నెం</th>';
+      tHtml += '<th>వివరము (Party / Product)</th>';
+      tHtml += '<th style="width:62px;">Items</th>';
+      tHtml += '<th style="width:76px;">రేటు</th>';
+      tHtml += '<th style="width:90px;">మొత్తం</th>';
+      tHtml += '<th style="width:72px;">Edit</th>';
+      tHtml += '</tr></thead><tbody>';
+      for (var bi = 0; bi < list.length; bi++) {
+        var bit = list[bi];
+        var bavg = bit.qty > 0 ? bit.amount / bit.qty : 0;
+        var brate = (typeof bit.rate === "number" && bit.rate >= 0) ? bit.rate : bavg;
+        var bpi = getEntryPaidInfo(bit);
+        totCash += bpi.cash;
+        totUpi += bpi.upi;
+        var pTagCls = "pay-tag-" + bpi.mode;
+        var pTagTxt = bpi.mode === "cash" ? "Cash" : (bpi.mode === "upi" ? "UPI" : (bpi.mode === "split" ? "Split" : "Credit"));
+        var bEditCls = (editingIndex === bi && !isClosed) ? ' class="editing-row"' : '';
+        tHtml += '<tr' + bEditCls + '>';
+        tHtml += '<td class="bt-center">' + (bi + 1) + '</td>';
+        tHtml += '<td>';
+        if (bit.party) tHtml += '<span class="party-chip">' + escapeHTML(bit.party) + '</span>';
+        tHtml += escapeHTML(bit.name || ("Product #" + (bi + 1)));
+        tHtml += '<span class="pay-tag ' + pTagCls + '">' + pTagTxt + '</span>';
+        if (bpi.bal > 0.009) tHtml += '<div style="font-size:0.68rem;color:#be123c;margin-top:2px;">Bal: ' + formatINR(bpi.bal, bpi.bal % 1 === 0 ? 0 : 2) + '</div>';
+        tHtml += '</td>';
+        tHtml += '<td class="bt-center">' + formatQty(bit.qty) + '</td>';
+        tHtml += '<td class="bt-num">' + formatINR(brate, brate % 1 === 0 ? 0 : 2) + '</td>';
+        tHtml += '<td class="bt-num">' + formatINR(bit.amount, bit.amount % 1 === 0 ? 0 : 2) + '</td>';
+        tHtml += '<td class="bt-center"><div class="row-actions" style="justify-content:center;">';
+        tHtml += '<button type="button" class="icon-btn row-edit" style="width:26px;height:26px;" data-act="edit" data-mode="purchase" data-idx="' + bi + '" ' + (isClosed ? "disabled" : "") + ' title="Edit">&#9998;</button>';
+        tHtml += '<button type="button" class="icon-btn row-del" style="width:26px;height:26px;" data-act="del" data-mode="purchase" data-idx="' + bi + '" ' + (isClosed ? "disabled" : "") + ' title="Delete">&times;</button>';
+        tHtml += '</div></td></tr>';
+      }
+      var totAdv = totCash + totUpi;
+      var totBal = grandPurAmt - totAdv;
+      tHtml += '</tbody><tfoot>';
+      tHtml += '<tr class="bill-foot-row"><td colspan="4" class="bt-num">Total</td><td class="bt-num">' + formatINR(grandPurAmt, grandPurAmt % 1 === 0 ? 0 : 2) + '</td><td></td></tr>';
+      tHtml += '<tr class="bill-foot-row"><td colspan="4" class="bt-num">Advance / Paid <span style="font-size:0.68rem;font-weight:700;color:#475569;">(Cash: ' + formatINR(totCash, 0) + ' + UPI: ' + formatINR(totUpi, 0) + ')</span></td><td class="bt-num">' + formatINR(totAdv, totAdv % 1 === 0 ? 0 : 2) + '</td><td></td></tr>';
+      tHtml += '<tr class="bill-foot-row bill-foot-bal' + (totBal <= 0.009 ? " settled" : "") + '"><td colspan="4" class="bt-num">Balance</td><td class="bt-num">' + formatINR(totBal, totBal % 1 === 0 ? 0 : 2) + '</td><td></td></tr>';
+      tHtml += '</tfoot></table>';
+      elPurBillTableWrap.innerHTML = tHtml;
+
       elPurGrandTotalBar.style.display = "flex";
       elPurGrandTotalVal.textContent = formatINR(grandPurAmt, grandPurAmt % 1 === 0 ? 0 : 2);
-      elPurGrandTotalSub.textContent = formatQty(grandPurQty) + " items • " + numberToIndianWords(grandPurAmt);
-    } else {
-      elPurGrandTotalBar.style.display = "none";
+      elPurGrandTotalSub.textContent = formatQty(grandPurQty) + " items • Paid: " + formatINR(totAdv, 0) + " • Bal: " + formatINR(totBal, 0);
+      renderPartyLedger();
     }
   }
 
@@ -1899,10 +2407,14 @@
       elInputItemName.focus();
     } else {
       var party = (elInputPartyName.value || "").trim();
+      var pCell = (elInputPartyCell.value || "").trim();
+      var pAddr = (elInputPartyAddr.value || "").trim();
       var product = (elInputPurProduct.value || "").trim();
       var pItems = parseNum(elInputPurItems.value);
       var pRate = parseNum(elInputPurRate.value);
       var pTotal = pItems * pRate;
+      var pCash = (purPayMode === "cash" || purPayMode === "split") ? parseNum(elInputPurCash.value) : 0;
+      var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
       if (pItems <= 0 || pRate <= 0) {
         showToast("Enter items and rate");
         if (pItems <= 0) elInputPurItems.focus(); else elInputPurRate.focus();
@@ -1910,27 +2422,42 @@
       }
       if (editingIndex >= 0 && day.purchases[editingIndex]) {
         day.purchases[editingIndex].party = party;
+        day.purchases[editingIndex].cell = pCell;
+        day.purchases[editingIndex].addr = pAddr;
         day.purchases[editingIndex].name = product;
         day.purchases[editingIndex].qty = pItems;
         day.purchases[editingIndex].rate = pRate;
         day.purchases[editingIndex].amount = pTotal;
+        day.purchases[editingIndex].payMode = purPayMode;
+        day.purchases[editingIndex].cashPaid = pCash;
+        day.purchases[editingIndex].upiPaid = pUpi;
         editingIndex = -1;
         showToast("Purchase entry updated");
       } else {
         day.purchases.push({
           id: "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
           party: party,
+          cell: pCell,
+          addr: pAddr,
           name: product,
           qty: pItems,
           rate: pRate,
-          amount: pTotal
+          amount: pTotal,
+          payMode: purPayMode,
+          cashPaid: pCash,
+          upiPaid: pUpi
         });
         showToast("Purchase entry saved");
       }
       elInputPartyName.value = "";
+      elInputPartyCell.value = "";
+      elInputPartyAddr.value = "";
       elInputPurProduct.value = "";
       elInputPurItems.value = "";
       elInputPurRate.value = "";
+      elInputPurCash.value = "";
+      elInputPurUpi.value = "";
+      setPurPayMode("cash");
       saveStore();
       syncPartySuggestions();
       renderPreview();
@@ -2269,6 +2796,80 @@
   });
   elInputPartyName.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); elInputPurProduct.focus(); } });
   elInputPurProduct.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); elInputPurItems.focus(); } });
+  [elInputPurCash, elInputPurUpi].forEach(function (el) { el.addEventListener("input", renderPreview); });
+
+  elPurPayModeRow.addEventListener("click", function (ev) {
+    var pill = ev.target.closest("button[data-paymode]");
+    if (!pill) return;
+    setPurPayMode(pill.getAttribute("data-paymode"));
+  });
+
+  document.getElementById("purCashFullBtn").addEventListener("click", function () {
+    var tot = parseNum(elInputPurItems.value) * parseNum(elInputPurRate.value);
+    elInputPurCash.value = tot > 0 ? Number(tot.toFixed(2)) : "";
+    renderPreview();
+  });
+
+  document.getElementById("purUpiFullBtn").addEventListener("click", function () {
+    var tot = parseNum(elInputPurItems.value) * parseNum(elInputPurRate.value);
+    elInputPurUpi.value = tot > 0 ? Number(tot.toFixed(2)) : "";
+    renderPreview();
+  });
+
+  elPurBillTableWrap.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    var idx = parseInt(btn.getAttribute("data-idx"), 10);
+    if (isNaN(idx)) return;
+    if (act === "edit") {
+      startEdit("purchase", idx);
+    } else if (act === "del") {
+      var d = ensureDay(selectedDate);
+      if (d.closed) { showToast("Reopen day first to delete entries"); return; }
+      if (editingIndex === idx) cancelEdit();
+      else if (editingIndex > idx) editingIndex--;
+      d.purchases.splice(idx, 1);
+      cleanupDayIfEmpty(selectedDate);
+      saveStore();
+      refreshAll();
+      showToast("Purchase entry deleted");
+    }
+  });
+
+  elPartyLedgerList.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-pay-party]");
+    if (!btn) return;
+    openPayModal(btn.getAttribute("data-pay-party"), parseNum(btn.getAttribute("data-pay-due")));
+  });
+
+  elPmModeRow.addEventListener("click", function (ev) {
+    var pill = ev.target.closest("button[data-pmmode]");
+    if (!pill) return;
+    setPmMode(pill.getAttribute("data-pmmode"));
+  });
+
+  elPmCancelBtn.addEventListener("click", function () { elPayModal.classList.remove("open"); });
+  elPayModal.addEventListener("click", function (ev) { if (ev.target === elPayModal) elPayModal.classList.remove("open"); });
+
+  elPmSaveBtn.addEventListener("click", function () {
+    var cash = (pmMode === "cash" || pmMode === "split") ? parseNum(elPmCashInput.value) : 0;
+    var upi = (pmMode === "upi" || pmMode === "split") ? parseNum(elPmUpiInput.value) : 0;
+    if (cash <= 0 && upi <= 0) { showToast("Enter payment amount"); return; }
+    partyPayments.push({
+      id: "pp_" + Date.now(),
+      party: pmTargetParty,
+      date: selectedDate,
+      mode: pmMode,
+      cash: cash,
+      upi: upi,
+      note: (elPmNoteInput.value || "").trim()
+    });
+    savePartyPayments();
+    elPayModal.classList.remove("open");
+    renderPartyLedger();
+    showToast("Payment recorded for " + pmTargetParty);
+  });
 
   elEntryNote.addEventListener("input", function () {
     var d = ensureDay(selectedDate);
