@@ -234,50 +234,110 @@
     padding: 0 4px;
   }
 
-  /* Page Navigation */
+  /* Page Navigation (Desktop inline pill ring + Mobile floating bottom dock) */
   .page-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
-    background: #ffffff;
-    padding: 5px;
-    border-radius: 16px;
-    border: 1px solid #e2e8f0;
-    box-shadow: var(--shadow-sm);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 6px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
   }
 
   .nav-tab {
+    position: relative;
     border: none;
     background: transparent;
     color: #334155;
     font-size: 0.84rem;
     font-weight: 800;
     font-family: inherit;
-    padding: 10px 12px;
-    border-radius: 12px;
+    padding: 10px 10px;
+    border-radius: 999px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    transition: all 0.16s;
+    gap: 6px;
+    white-space: nowrap;
+    min-width: 0;
+    transition: all 0.16s ease;
   }
 
   .nav-tab.active {
     background: linear-gradient(135deg, var(--sale-1), var(--sale-2));
     color: #fff;
-    box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28);
+    box-shadow: 0 0 0 2px #fff, 0 5px 15px rgba(2, 132, 199, 0.34);
   }
+
+  .nav-tab svg { flex-shrink: 0; }
 
   .nav-pill-count {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 900;
-    padding: 2px 7px;
+    padding: 1px 6px;
     border-radius: 999px;
     background: rgba(15, 23, 42, 0.1);
+    line-height: 1.3;
   }
 
-  .nav-tab.active .nav-pill-count { background: rgba(255, 255, 255, 0.26); color: #fff; }
+  .nav-tab.active .nav-pill-count { background: rgba(255, 255, 255, 0.28); color: #fff; }
+
+  @media (max-width: 640px) {
+    body {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .page-nav {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 800;
+      border-radius: 999px;
+      padding: 6px;
+      border: 1.5px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    }
+
+    .nav-tab {
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 4px;
+      font-size: 0.7rem;
+      min-height: 50px;
+    }
+
+    .nav-pill-count {
+      position: absolute;
+      top: 3px;
+      right: 14%;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      font-size: 0.62rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #e11d48;
+      color: #fff;
+      border: 1.5px solid #fff;
+    }
+
+    .nav-tab.active .nav-pill-count {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fff;
+    }
+
+    .toast {
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+  }
 
   /* Closed Day Banner */
   .closed-banner {
@@ -770,6 +830,79 @@
   .party-bal-due { color: #be123c; }
   .party-bal-ok { color: #047857; }
 
+  /* 3rd Page: Party-wise Ledger Statement */
+  .ledger-selector-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .ledger-select {
+    flex: 1;
+    min-width: 190px;
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    font-family: inherit;
+    color: #1e3a8a;
+    background: #eff6ff;
+    outline: none;
+  }
+
+  .ledger-detail-box {
+    border: 1.5px solid #93c5fd;
+    border-radius: 15px;
+    background: #f8fafc;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .ld-name { font-size: 1.04rem; font-weight: 900; color: #1e3a8a; }
+  .ld-contact { font-size: 0.78rem; font-weight: 700; color: #475569; margin-top: 2px; }
+
+  .ledger-stmt-wrap {
+    overflow-x: auto;
+    border: 1.5px solid #1e3a8a;
+    border-radius: 12px;
+    background: #fff;
+    margin-top: 10px;
+  }
+
+  .ledger-stmt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.76rem;
+    min-width: 540px;
+  }
+
+  .ledger-stmt-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 900;
+    padding: 8px 7px;
+    border: 1px solid #93c5fd;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .ledger-stmt-table td {
+    padding: 7px;
+    border: 1px solid #cbd5e1;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  .ledger-stmt-table tr.stmt-pay-row td {
+    background: #ecfdf5;
+  }
+
+  .stmt-num { text-align: right; white-space: nowrap; }
+  .stmt-center { text-align: center; white-space: nowrap; }
+
   /* Running Entries */
   .entry-list { display: flex; flex-direction: column; gap: 8px; }
   .entry-row {
@@ -936,6 +1069,11 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
       Entries
       <span class="nav-pill-count" id="navTotalEntriesCount">0</span>
+    </button>
+    <button type="button" class="nav-tab" id="navLedgerBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      Ledger
+      <span class="nav-pill-count" id="navLedgerCount">0</span>
     </button>
   </nav>
 
@@ -1331,19 +1469,84 @@
       </div>
     </div>
 
-    <div class="glass section-pad party-ledger-card" id="partyLedgerSection" style="display:none;">
+    <div class="glass section-pad party-ledger-card" id="partyLedgerSection" style="display:none;padding:12px 14px;">
+      <div class="sec-head" style="margin-bottom:0;">
+        <div>
+          <div style="font-size:0.86rem;font-weight:900;color:#1e3a8a;">Party Balance Ledger</div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--muted);" id="p2LedgerHint">View full statement &amp; record payment dates on Page 3</div>
+        </div>
+        <button type="button" class="btn btn-add-sale" id="goToLedgerBtn" style="min-height:38px;padding:8px 13px;font-size:0.78rem;">Open Ledger &rarr;</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PAGE 3: DEDICATED PURCHASE PARTY-WISE LEDGER -->
+  <section class="page-view" id="pageLedger" aria-label="Purchase party-wise ledger">
+    <div class="glass section-pad">
       <div class="sec-head">
         <h2>
-          Party Balance Ledger
+          Purchase Party Ledger
           <span class="badge badge-coral" id="partyCountBadge">0</span>
         </h2>
         <span class="badge badge-gold" id="totalPendingBalBadge">Pending: &#8377;0.00</span>
       </div>
+
+      <div class="ledger-selector-row">
+        <select id="ledgerPartySelect" class="ledger-select" aria-label="Select party name">
+          <option value="">All Parties (Overview)</option>
+        </select>
+        <button type="button" class="btn btn-back" id="ledgerBackDashBtn">&larr; Dashboard</button>
+      </div>
+
+      <!-- Selected Party Details & Statement View -->
+      <div id="ledgerDetailWrap" style="display:none;">
+        <div class="ledger-detail-box">
+          <div class="sec-head" style="margin-bottom:8px;">
+            <div>
+              <div class="ld-name" id="ldPartyName">-</div>
+              <div class="ld-contact" id="ldPartyContact">No contact details saved</div>
+            </div>
+            <button type="button" class="btn btn-close-day" id="ldPayNowBtn" style="min-height:38px;padding:8px 13px;font-size:0.78rem;">+ Record Payment</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi kpi-loss">
+              <div class="kpi-label">Total Bill</div>
+              <div class="kpi-val" id="ldTotalBill">&#8377;0.00</div>
+              <div class="kpi-sub" id="ldBillCount">0 bills</div>
+            </div>
+            <div class="kpi kpi-profit">
+              <div class="kpi-label">Cash Paid</div>
+              <div class="kpi-val" id="ldCashPaid">&#8377;0.00</div>
+              <div class="kpi-sub">Total cash</div>
+            </div>
+            <div class="kpi kpi-turn">
+              <div class="kpi-label">UPI Paid</div>
+              <div class="kpi-val" id="ldUpiPaid">&#8377;0.00</div>
+              <div class="kpi-sub">Total UPI</div>
+            </div>
+            <div class="kpi kpi-stock" id="ldBalCard">
+              <div class="kpi-label" id="ldBalLabel">Balance Due</div>
+              <div class="kpi-val" id="ldBalVal">&#8377;0.00</div>
+              <div class="kpi-sub" id="ldPayCount">0 payments</div>
+            </div>
+          </div>
+
+          <div class="share-row" style="margin-top:10px;">
+            <button type="button" class="btn btn-wa" id="ldWaBtn" style="min-height:38px;">WhatsApp</button>
+            <button type="button" class="btn btn-wabiz" id="ldWaBizBtn" style="min-height:38px;">WA Business</button>
+            <button type="button" class="btn btn-copy" id="ldCopyBtn" style="min-height:38px;">Copy Statement</button>
+          </div>
+        </div>
+
+        <div class="ledger-stmt-wrap" id="ledgerStmtWrap"></div>
+      </div>
+
+      <!-- All Parties Overview List -->
       <div id="partyLedgerList">
-        <div class="empty-state">No party balances yet. Add a Purchase entry with a Party Name above.</div>
+        <div class="empty-state">No party balances yet. Add a Purchase entry with a Party Name on Page 2.</div>
       </div>
     </div>
-
   </section>
 
 </div>
@@ -1365,6 +1568,10 @@
   <div class="modal" style="max-width:380px;">
     <h3 id="payModalTitle">Pay Party Balance</h3>
     <p id="payModalDesc">Party balance details</p>
+    <div class="field" style="margin-bottom:10px;">
+      <label for="pmDateInput">Payment Date</label>
+      <input type="date" id="pmDateInput" class="input-control">
+    </div>
     <div class="pay-mode-row" id="pmModeRow" style="margin-bottom:10px;">
       <button type="button" class="pay-pill active-cash" data-pmmode="cash">Cash</button>
       <button type="button" class="pay-pill" data-pmmode="upi">UPI</button>
@@ -1499,6 +1706,28 @@
   var elPmCashInput = document.getElementById("pmCashInput");
   var elPmUpiInput = document.getElementById("pmUpiInput");
   var elPmNoteInput = document.getElementById("pmNoteInput");
+  var elPmDateInput = document.getElementById("pmDateInput");
+  var elNavLedger = document.getElementById("navLedgerBtn");
+  var elNavLedgerCount = document.getElementById("navLedgerCount");
+  var elPageLedger = document.getElementById("pageLedger");
+  var elGoToLedgerBtn = document.getElementById("goToLedgerBtn");
+  var elLedgerBackDashBtn = document.getElementById("ledgerBackDashBtn");
+  var elLedgerPartySelect = document.getElementById("ledgerPartySelect");
+  var elLedgerDetailWrap = document.getElementById("ledgerDetailWrap");
+  var elLdPartyName = document.getElementById("ldPartyName");
+  var elLdPartyContact = document.getElementById("ldPartyContact");
+  var elLdPayNowBtn = document.getElementById("ldPayNowBtn");
+  var elLdTotalBill = document.getElementById("ldTotalBill");
+  var elLdBillCount = document.getElementById("ldBillCount");
+  var elLdCashPaid = document.getElementById("ldCashPaid");
+  var elLdUpiPaid = document.getElementById("ldUpiPaid");
+  var elLdBalCard = document.getElementById("ldBalCard");
+  var elLdBalLabel = document.getElementById("ldBalLabel");
+  var elLdBalVal = document.getElementById("ldBalVal");
+  var elLdPayCount = document.getElementById("ldPayCount");
+  var elLedgerStmtWrap = document.getElementById("ledgerStmtWrap");
+  var elP2LedgerHint = document.getElementById("p2LedgerHint");
+  var selectedLedgerPartyKey = "";
   var elPmCancelBtn = document.getElementById("pmCancelBtn");
   var elPmSaveBtn = document.getElementById("pmSaveBtn");
 
@@ -1817,37 +2046,72 @@
     return { mode: mode, cash: cash, upi: upi, paid: paid, bal: amt - paid };
   }
 
-  function renderPartyLedger() {
+  function buildPartyDataMap() {
     var map = {};
     var keys = Object.keys(daysStore);
     for (var i = 0; i < keys.length; i++) {
-      var d = daysStore[keys[i]];
+      var dateStr = keys[i];
+      var d = daysStore[dateStr];
       if (!d || !Array.isArray(d.purchases)) continue;
       for (var j = 0; j < d.purchases.length; j++) {
         var it = d.purchases[j];
         var pName = (it.party || "").trim();
         if (!pName) continue;
         var pk = pName.toLowerCase();
-        if (!map[pk]) map[pk] = { name: pName, cell: "", addr: "", total: 0, cash: 0, upi: 0, count: 0 };
+        if (!map[pk]) {
+          map[pk] = { key: pk, name: pName, cell: "", addr: "", total: 0, cash: 0, upi: 0, billCount: 0, payCount: 0, txns: [] };
+        }
         if (it.cell) map[pk].cell = it.cell;
         if (it.addr) map[pk].addr = it.addr;
         var pi = getEntryPaidInfo(it);
-        map[pk].total += parseNum(it.amount);
+        var amt = parseNum(it.amount);
+        map[pk].total += amt;
         map[pk].cash += pi.cash;
         map[pk].upi += pi.upi;
-        map[pk].count += 1;
+        map[pk].billCount += 1;
+        var rateVal = (typeof it.rate === "number" && it.rate >= 0) ? it.rate : (it.qty > 0 ? amt / it.qty : 0);
+        map[pk].txns.push({
+          type: "bill",
+          date: dateStr,
+          desc: (it.name || "Product") + " (" + formatQty(it.qty) + " × " + formatINR(rateVal, rateVal % 1 === 0 ? 0 : 2) + ")",
+          mode: pi.mode,
+          billAmt: amt,
+          cash: pi.cash,
+          upi: pi.upi,
+          paid: pi.paid
+        });
       }
     }
+
     for (var k = 0; k < partyPayments.length; k++) {
       var pp = partyPayments[k];
       var pn2 = (pp.party || "").trim();
       if (!pn2) continue;
       var pk2 = pn2.toLowerCase();
-      if (!map[pk2]) map[pk2] = { name: pn2, cell: "", addr: "", total: 0, cash: 0, upi: 0, count: 0 };
-      map[pk2].cash += parseNum(pp.cash);
-      map[pk2].upi += parseNum(pp.upi);
+      if (!map[pk2]) {
+        map[pk2] = { key: pk2, name: pn2, cell: "", addr: "", total: 0, cash: 0, upi: 0, billCount: 0, payCount: 0, txns: [] };
+      }
+      var c2 = parseNum(pp.cash), u2 = parseNum(pp.upi);
+      map[pk2].cash += c2;
+      map[pk2].upi += u2;
+      map[pk2].payCount += 1;
+      map[pk2].txns.push({
+        type: "payment",
+        id: pp.id,
+        date: pp.date || getTodayISO(),
+        desc: "Payment Received" + (pp.note ? " • " + pp.note : ""),
+        mode: pp.mode || "cash",
+        billAmt: 0,
+        cash: c2,
+        upi: u2,
+        paid: c2 + u2
+      });
     }
+    return map;
+  }
 
+  function renderPartyLedger() {
+    var map = buildPartyDataMap();
     var parties = Object.keys(map).map(function (key) {
       var r = map[key];
       r.paid = r.cash + r.upi;
@@ -1857,14 +2121,93 @@
     parties.sort(function (a, b) { return b.bal - a.bal; });
 
     elPartyCountBadge.textContent = String(parties.length);
+    elNavLedgerCount.textContent = String(parties.length);
     var totalDue = 0;
     for (var x = 0; x < parties.length; x++) {
-      if (parties[x].bal > 0) totalDue += parties[x].bal;
+      if (parties[x].bal > 0.009) totalDue += parties[x].bal;
     }
     elTotalPendingBalBadge.textContent = "Pending: " + formatINR(totalDue, totalDue % 1 === 0 ? 0 : 2);
+    if (elP2LedgerHint) {
+      elP2LedgerHint.textContent = parties.length + " " + (parties.length === 1 ? "party" : "parties") + " • Pending: " + formatINR(totalDue, totalDue % 1 === 0 ? 0 : 2);
+    }
+
+    // Sync dropdown options
+    if (selectedLedgerPartyKey && !map[selectedLedgerPartyKey]) selectedLedgerPartyKey = "";
+    var opts = '<option value="">All Parties (Overview)</option>';
+    for (var o = 0; o < parties.length; o++) {
+      var op = parties[o];
+      var opTag = op.bal > 0.009 ? " (Bal: " + formatINR(op.bal, 0) + ")" : " (Settled)";
+      opts += '<option value="' + escapeHTML(op.key) + '"' + (op.key === selectedLedgerPartyKey ? ' selected' : '') + '>' + escapeHTML(op.name) + opTag + '</option>';
+    }
+    elLedgerPartySelect.innerHTML = opts;
+
+    // If a specific party is selected -> show full party details & chronological statement
+    if (selectedLedgerPartyKey && map[selectedLedgerPartyKey]) {
+      var sp = map[selectedLedgerPartyKey];
+      sp.paid = sp.cash + sp.upi;
+      sp.bal = sp.total - sp.paid;
+
+      elLedgerDetailWrap.style.display = "block";
+      elPartyLedgerList.style.display = "none";
+
+      elLdPartyName.textContent = sp.name;
+      var cp = [];
+      if (sp.cell) cp.push("Cell: " + sp.cell);
+      if (sp.addr) cp.push("Address: " + sp.addr);
+      elLdPartyContact.textContent = cp.length > 0 ? cp.join(" • ") : "No phone/address saved yet";
+
+      elLdTotalBill.textContent = formatINR(sp.total, sp.total % 1 === 0 ? 0 : 2);
+      elLdBillCount.textContent = sp.billCount + (sp.billCount === 1 ? " bill" : " bills");
+      elLdCashPaid.textContent = formatINR(sp.cash, sp.cash % 1 === 0 ? 0 : 2);
+      elLdUpiPaid.textContent = formatINR(sp.upi, sp.upi % 1 === 0 ? 0 : 2);
+      elLdPayCount.textContent = sp.payCount + (sp.payCount === 1 ? " payment" : " payments");
+
+      if (sp.bal > 0.009) {
+        elLdBalCard.className = "kpi kpi-loss";
+        elLdBalLabel.textContent = "Balance Due";
+        elLdBalVal.textContent = formatINR(sp.bal, sp.bal % 1 === 0 ? 0 : 2);
+      } else {
+        elLdBalCard.className = "kpi kpi-profit";
+        elLdBalLabel.textContent = sp.bal < -0.009 ? "Advance Paid" : "Settled";
+        elLdBalVal.textContent = formatINR(Math.abs(sp.bal), sp.bal % 1 === 0 ? 0 : 2);
+      }
+
+      // Sort chronologically ascending to compute running balance
+      sp.txns.sort(function (a, b) {
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        return a.type === "bill" && b.type === "payment" ? -1 : (a.type === "payment" && b.type === "bill" ? 1 : 0);
+      });
+
+      var runBal = 0;
+      var sh = '<table class="ledger-stmt-table"><thead><tr>';
+      sh += '<th>Date</th><th>Particulars</th><th>Mode</th><th class="stmt-num">Bill (&#8377;)</th><th class="stmt-num">Paid (&#8377;)</th><th class="stmt-num">Balance</th><th class="stmt-center">Del</th>';
+      sh += '</tr></thead><tbody>';
+      for (var ti = 0; ti < sp.txns.length; ti++) {
+        var tx = sp.txns[ti];
+        runBal += (tx.billAmt - tx.paid);
+        var modeCls = "pay-tag-" + (tx.mode || "credit");
+        var modeTxt = tx.mode === "cash" ? "Cash" : (tx.mode === "upi" ? "UPI" : (tx.mode === "split" ? "Split" : "Credit"));
+        sh += '<tr class="' + (tx.type === "payment" ? "stmt-pay-row" : "") + '">';
+        sh += '<td style="white-space:nowrap;">' + escapeHTML(formatDisplayDate(tx.date)) + '</td>';
+        sh += '<td>' + escapeHTML(tx.desc) + '</td>';
+        sh += '<td><span class="pay-tag ' + modeCls + '" style="margin-left:0;">' + modeTxt + '</span></td>';
+        sh += '<td class="stmt-num">' + (tx.billAmt > 0 ? formatINR(tx.billAmt, tx.billAmt % 1 === 0 ? 0 : 2) : "-") + '</td>';
+        sh += '<td class="stmt-num">' + (tx.paid > 0 ? formatINR(tx.paid, tx.paid % 1 === 0 ? 0 : 2) + (tx.mode === "split" ? '<div style="font-size:0.65rem;color:#475569;">C:' + formatINR(tx.cash, 0) + ' U:' + formatINR(tx.upi, 0) + '</div>' : '') : "-") + '</td>';
+        sh += '<td class="stmt-num" style="color:' + (runBal > 0.009 ? "#be123c" : "#065f46") + ';">' + formatINR(runBal, runBal % 1 === 0 ? 0 : 2) + '</td>';
+        sh += '<td class="stmt-center">' + (tx.type === "payment" ? '<button type="button" class="icon-btn row-del" style="width:24px;height:24px;margin:0 auto;" data-del-pay="' + escapeHTML(tx.id) + '" title="Delete payment">&times;</button>' : '<span style="color:#94a3b8;">-</span>') + '</td>';
+        sh += '</tr>';
+      }
+      sh += '</tbody></table>';
+      elLedgerStmtWrap.innerHTML = sh;
+      return;
+    }
+
+    // All Parties Overview
+    elLedgerDetailWrap.style.display = "none";
+    elPartyLedgerList.style.display = "block";
 
     if (parties.length === 0) {
-      elPartyLedgerList.innerHTML = '<div class="empty-state">No party balances yet. Add a Purchase entry with a Party Name above.</div>';
+      elPartyLedgerList.innerHTML = '<div class="empty-state">No party balances yet. Add a Purchase entry with a Party Name on Page 2.</div>';
       return;
     }
 
@@ -1881,16 +2224,47 @@
       html += '<div class="party-meta">Bill: ' + formatINR(pr.total, pr.total % 1 === 0 ? 0 : 2) + ' &bull; Cash: ' + formatINR(pr.cash, pr.cash % 1 === 0 ? 0 : 2) + ' &bull; UPI: ' + formatINR(pr.upi, pr.upi % 1 === 0 ? 0 : 2) + '</div>';
       html += '</div><div class="party-bal-box">';
       html += '<div class="party-bal-val ' + (due ? "party-bal-due" : "party-bal-ok") + '">' + (due ? "Bal: " + formatINR(pr.bal, pr.bal % 1 === 0 ? 0 : 2) : (pr.bal < -0.009 ? "Adv: " + formatINR(Math.abs(pr.bal), 2) : "Settled")) + '</div>';
-      if (due) html += '<button type="button" class="mini-btn mini-close" data-pay-party="' + escapeHTML(pr.name) + '" data-pay-due="' + pr.bal.toFixed(2) + '">Pay Balance</button>';
-      html += '</div></div>';
+      html += '<div style="display:flex;gap:5px;">';
+      html += '<button type="button" class="mini-btn mini-load" data-view-party="' + escapeHTML(pr.key) + '">Details</button>';
+      if (due) html += '<button type="button" class="mini-btn mini-close" data-pay-party="' + escapeHTML(pr.name) + '" data-pay-due="' + pr.bal.toFixed(2) + '">Pay</button>';
+      html += '</div></div></div>';
     }
     elPartyLedgerList.innerHTML = html;
+  }
+
+  function buildPartyStatementText() {
+    var map = buildPartyDataMap();
+    var sp = map[selectedLedgerPartyKey];
+    if (!sp) return "";
+    sp.paid = sp.cash + sp.upi;
+    sp.bal = sp.total - sp.paid;
+    var lines = ["*ఓం నమో వెంకటేశాయ నమః*", "*Purchase Party Ledger: " + sp.name + "*"];
+    if (sp.cell) lines.push("Cell: " + sp.cell);
+    if (sp.addr) lines.push("Address: " + sp.addr);
+    lines.push("");
+    sp.txns.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var run = 0;
+    for (var i = 0; i < sp.txns.length; i++) {
+      var tx = sp.txns[i];
+      run += (tx.billAmt - tx.paid);
+      if (tx.type === "bill") {
+        lines.push(formatDisplayDate(tx.date) + " | Bill: " + tx.desc + " = " + formatINR(tx.billAmt, 0) + (tx.paid > 0 ? " | Paid: " + formatINR(tx.paid, 0) : "") + " | Bal: " + formatINR(run, 0));
+      } else {
+        lines.push(formatDisplayDate(tx.date) + " | " + tx.desc + " (" + tx.mode.toUpperCase() + "): " + formatINR(tx.paid, 0) + " | Bal: " + formatINR(run, 0));
+      }
+    }
+    lines.push("", "Total Bill: " + formatINR(sp.total, sp.total % 1 === 0 ? 0 : 2));
+    lines.push("Cash Paid: " + formatINR(sp.cash, sp.cash % 1 === 0 ? 0 : 2));
+    lines.push("UPI Paid: " + formatINR(sp.upi, sp.upi % 1 === 0 ? 0 : 2));
+    lines.push("Final Balance: " + formatINR(sp.bal, sp.bal % 1 === 0 ? 0 : 2));
+    return lines.join("\n");
   }
 
   function openPayModal(partyName, dueAmt) {
     pmTargetParty = partyName;
     elPayModalTitle.textContent = "Pay Balance: " + partyName;
     elPayModalDesc.textContent = "Pending balance: " + formatINR(dueAmt, dueAmt % 1 === 0 ? 0 : 2);
+    elPmDateInput.value = getTodayISO();
     elPmNoteInput.value = "";
     elPmCashInput.value = dueAmt > 0 ? Number(dueAmt.toFixed(2)) : "";
     elPmUpiInput.value = "";
@@ -1995,11 +2369,14 @@
   }
 
   function setPage(page, mode) {
-    activePage = page === "entries" ? "entries" : "dashboard";
+    activePage = (page === "entries" || page === "ledger") ? page : "dashboard";
     elPageDash.classList.toggle("active", activePage === "dashboard");
     elPageEntries.classList.toggle("active", activePage === "entries");
+    elPageLedger.classList.toggle("active", activePage === "ledger");
     elNavDash.classList.toggle("active", activePage === "dashboard");
     elNavEntries.classList.toggle("active", activePage === "entries");
+    elNavLedger.classList.toggle("active", activePage === "ledger");
+    if (activePage === "ledger") renderPartyLedger();
     if (mode) setMode(mode, false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2667,6 +3044,7 @@
     renderSelectedDay();
     renderReports(allDays);
     renderHistory(allDays);
+    renderPartyLedger();
   }
 
   function buildDayShareText() {
@@ -2771,6 +3149,34 @@
 
   elNavDash.addEventListener("click", function () { setPage("dashboard"); });
   elNavEntries.addEventListener("click", function () { setPage("entries"); });
+  elNavLedger.addEventListener("click", function () { setPage("ledger"); });
+  elGoToLedgerBtn.addEventListener("click", function () { setPage("ledger"); });
+  elLedgerBackDashBtn.addEventListener("click", function () { setPage("dashboard"); });
+  elLedgerPartySelect.addEventListener("change", function () {
+    selectedLedgerPartyKey = elLedgerPartySelect.value || "";
+    renderPartyLedger();
+  });
+  elLdPayNowBtn.addEventListener("click", function () {
+    var map = buildPartyDataMap();
+    var sp = map[selectedLedgerPartyKey];
+    if (!sp) return;
+    var bal = Math.max(0, sp.total - (sp.cash + sp.upi));
+    openPayModal(sp.name, bal);
+  });
+  document.getElementById("ldWaBtn").addEventListener("click", function () { shareText(buildPartyStatementText(), "wa"); });
+  document.getElementById("ldWaBizBtn").addEventListener("click", function () { shareText(buildPartyStatementText(), "wabiz"); });
+  document.getElementById("ldCopyBtn").addEventListener("click", function () { shareText(buildPartyStatementText(), "copy"); });
+  elLedgerStmtWrap.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-del-pay]");
+    if (!btn) return;
+    var pid = btn.getAttribute("data-del-pay");
+    openConfirm("Delete Payment?", "Remove this recorded payment from the party ledger?", "Delete", function () {
+      partyPayments = partyPayments.filter(function (x) { return x.id !== pid; });
+      savePartyPayments();
+      renderPartyLedger();
+      showToast("Payment deleted");
+    });
+  });
   document.getElementById("backToDashBtn").addEventListener("click", function () { setPage("dashboard"); });
 
   elTouchSale.addEventListener("click", function () { setPage("entries", "sale"); if (!getDay(selectedDate).closed) elInputAmount.focus(); });
@@ -2795,6 +3201,17 @@
     el.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); submitEntry(); } });
   });
   elInputPartyName.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); elInputPurProduct.focus(); } });
+  function autoFillPartyDetails() {
+    var typed = (elInputPartyName.value || "").trim().toLowerCase();
+    if (!typed) return;
+    var map = buildPartyDataMap();
+    if (map[typed]) {
+      if (!elInputPartyCell.value && map[typed].cell) elInputPartyCell.value = map[typed].cell;
+      if (!elInputPartyAddr.value && map[typed].addr) elInputPartyAddr.value = map[typed].addr;
+    }
+  }
+  elInputPartyName.addEventListener("change", autoFillPartyDetails);
+  elInputPartyName.addEventListener("blur", autoFillPartyDetails);
   elInputPurProduct.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); elInputPurItems.focus(); } });
   [elInputPurCash, elInputPurUpi].forEach(function (el) { el.addEventListener("input", renderPreview); });
 
@@ -2838,6 +3255,8 @@
   });
 
   elPartyLedgerList.addEventListener("click", function (ev) {
+    var vbtn = ev.target.closest("button[data-view-party]");
+    if (vbtn) { selectedLedgerPartyKey = vbtn.getAttribute("data-view-party") || ""; renderPartyLedger(); return; }
     var btn = ev.target.closest("button[data-pay-party]");
     if (!btn) return;
     openPayModal(btn.getAttribute("data-pay-party"), parseNum(btn.getAttribute("data-pay-due")));
@@ -2859,7 +3278,7 @@
     partyPayments.push({
       id: "pp_" + Date.now(),
       party: pmTargetParty,
-      date: selectedDate,
+      date: elPmDateInput.value || getTodayISO(),
       mode: pmMode,
       cash: cash,
       upi: upi,
