@@ -964,16 +964,16 @@
     border-radius: 5px;
   }
   .mp-cell-in::placeholder { color: #94a3b8; font-weight: 600; }
-  .mp-cell-in.center { text-align: center; padding: 0 2px; }
+  .mp-cell-in.center { text-align: center; padding: 0 1px; }
   .mp-cell-in.num { text-align: right; padding: 0 4px; }
   .mp-cell-in:focus { background: #eff6ff; border-color: #60a5fa; }
   .mp-amt-wrap {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 3px;
+    gap: 2px;
     width: 100%;
-    padding-right: 4px;
+    padding-right: 2px;
     box-sizing: border-box;
   }
   .mp-amt-txt {
@@ -981,13 +981,12 @@
     font-weight: 900;
     color: #0f172a;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow: visible;
   }
   .mp-amt-txt.empty { color: #059669; }
   .mp-row-del {
-    flex: 0 0 18px;
-    width: 18px;
+    flex: 0 0 15px;
+    width: 15px;
     height: 22px;
     border: none;
     background: transparent;
@@ -1836,7 +1835,7 @@
   }
   .mp-amt-txt {
     color: #0f172a !important;
-    font-size: 0.88rem !important;
+    font-size: 0.82rem !important;
     font-weight: 900 !important;
   }
   .mp-tbl td.mp-no {
@@ -2292,11 +2291,11 @@
           <div class="mp-tbl-card">
             <table class="mp-tbl">
               <colgroup>
-                <col style="width:10%;">
-                <col style="width:38%;">
-                <col style="width:14%;">
+                <col style="width:8%;">
+                <col style="width:31%;">
                 <col style="width:16%;">
-                <col style="width:22%;">
+                <col style="width:17%;">
+                <col style="width:28%;">
               </colgroup>
               <thead>
                 <tr>
@@ -2321,17 +2320,11 @@
                   <td style="text-align:right;padding-right:8px;color:#0f172a;white-space:nowrap;" id="pgPurTotalVal">&#8377;0</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td style="text-align:right;padding-right:6px;white-space:nowrap;">Advance</td>
+                  <td colspan="4" style="text-align:right;padding-right:8px;white-space:nowrap;">Advance</td>
                   <td style="text-align:right;padding-right:8px;color:#0f172a;white-space:nowrap;" id="pgPurAdvVal">&#8377;0</td>
                 </tr>
                 <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                  <td style="text-align:right;padding-right:6px;white-space:nowrap;">Balance</td>
+                  <td colspan="4" style="text-align:right;padding-right:8px;white-space:nowrap;">Balance</td>
                   <td style="text-align:right;padding-right:8px;color:#be123c;white-space:nowrap;" id="pgPurFootBalVal">&#8377;0</td>
                 </tr>
               </tfoot>
