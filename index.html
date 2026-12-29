@@ -590,6 +590,217 @@
     .pur-form .btn-add-entry { grid-column: 1 / -1; }
   }
 
+  /* Multi-item Purchase Rows */
+  .pur-items-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pur-item-row {
+    display: grid;
+    grid-template-columns: 1.55fr 0.72fr 0.85fr 0.82fr 30px;
+    gap: 6px;
+    align-items: end;
+    padding: 8px;
+    border-radius: 11px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+
+  .pur-item-row .pi-total-box {
+    min-height: 40px;
+    border-radius: 10px;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    font-size: 0.78rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .pi-del-btn {
+    width: 30px;
+    height: 40px;
+    border-radius: 9px;
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+    color: #e11d48;
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .pi-del-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .pur-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+    flex-wrap: wrap;
+  }
+
+  .btn-add-item-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px dashed #1e3a8a;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-add-item-row:hover { background: #dbeafe; }
+
+  @media (max-width: 640px) {
+    .pur-item-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pur-item-row .pi-prod-field {
+      grid-column: 1 / -1;
+    }
+    .pur-item-row .pi-total-wrap {
+      grid-column: 1 / 2;
+    }
+    .pur-item-row .pi-del-wrap {
+      display: flex;
+      justify-content: flex-end;
+      align-items: end;
+    }
+  }
+
+  /* Opening Stock & Balance Bar */
+  .stock-bar {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr 0.85fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 9px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    align-items: stretch;
+  }
+
+  @media (max-width: 640px) {
+    .stock-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .stock-cell {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .stock-cell-label {
+    font-size: 0.64rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .stock-tag {
+    font-size: 0.58rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+    text-transform: none;
+  }
+
+  .stock-tag.manual {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .stock-open-input {
+    width: 100%;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 4px 7px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: #0f172a;
+    background: #f8fafc;
+  }
+
+  .stock-open-input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .stock-cell-val {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #0f172a;
+  }
+
+  .stock-cell.stock-bal {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+  }
+
+  .stock-cell.stock-bal .stock-cell-val {
+    color: #047857;
+  }
+
+  .stock-cell.stock-bal.neg {
+    background: #fff1f2;
+    border-color: #fda4af;
+  }
+
+  .stock-cell.stock-bal.neg .stock-cell-val {
+    color: #be123c;
+  }
+
+  .p2-stock-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+
+  .p2-stock-strip .neg { color: #be123c; }
+  .p2-stock-strip .pos { color: #047857; }
+
   .pur-total-preview {
     margin-top: 8px;
     padding: 8px 12px;
@@ -1139,6 +1350,28 @@
         <span class="badge badge-green" id="marginStatusBadge">Auto-saved</span>
       </div>
 
+      <div class="stock-bar" aria-label="Opening stock and balance">
+        <div class="stock-cell">
+          <div class="stock-cell-label">
+            <label for="inputOpeningStock">Opening Stock</label>
+            <span class="stock-tag" id="openingStockTag">Auto</span>
+          </div>
+          <input type="number" id="inputOpeningStock" class="stock-open-input" inputmode="decimal" min="0" step="any" placeholder="0">
+        </div>
+        <div class="stock-cell">
+          <div class="stock-cell-label">+ Purchased</div>
+          <div class="stock-cell-val" id="stockPurVal">0</div>
+        </div>
+        <div class="stock-cell">
+          <div class="stock-cell-label">&minus; Sold</div>
+          <div class="stock-cell-val" id="stockSaleVal">0</div>
+        </div>
+        <div class="stock-cell stock-bal" id="stockBalCell">
+          <div class="stock-cell-label">Balance Stock</div>
+          <div class="stock-cell-val" id="stockBalVal">0</div>
+        </div>
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi kpi-margin">
           <div class="kpi-label">Avg Margin / Item</div>
@@ -1151,7 +1384,7 @@
           <div class="kpi-sub">Sale &minus; Purchase</div>
         </div>
         <div class="kpi kpi-stock">
-          <div class="kpi-label">Item Balance</div>
+          <div class="kpi-label">Stock Balance</div>
           <div class="kpi-val" id="itemBalance">0</div>
           <div class="kpi-sub" id="itemBalanceSub">Purchased &minus; Sold</div>
         </div>
@@ -1310,6 +1543,13 @@
         <button type="button" class="btn btn-back" id="backToDashBtn">&larr; Dashboard</button>
       </div>
 
+      <div class="p2-stock-strip" id="p2StockStrip">
+        <span>Opening: <strong id="p2OpenStockVal">0</strong></span>
+        <span>+ Pur: <strong id="p2PurStockVal">0</strong></span>
+        <span>&minus; Sold: <strong id="p2SaleStockVal">0</strong></span>
+        <span class="pos" id="p2BalStockWrap">Balance: <strong id="p2BalStockVal">0</strong></span>
+      </div>
+
       <div class="entry-top-strip">
         <div class="mini-stat mini-stat-sale active" id="p2ModeSale" role="button" tabindex="0">
           <div class="ms-title">Sales Entries</div>
@@ -1390,25 +1630,12 @@
               </div>
             </div>
 
-            <div class="pur-form">
-              <div class="field field-product" style="grid-column: span 2;">
-                <label for="inputPurProduct">వివరము (Product)</label>
-                <input type="text" id="inputPurProduct" class="input-control" placeholder="e.g., Water 1L / Thums Up">
-              </div>
-              <div class="field">
-                <label for="inputPurItems">Items</label>
-                <input type="number" id="inputPurItems" class="input-control" inputmode="decimal" min="0" step="any" placeholder="0">
-              </div>
-              <div class="field">
-                <label for="inputPurRate">రేటు (Rate &#8377;)</label>
-                <div class="input-wrap">
-                  <span class="input-prefix">&#8377;</span>
-                  <input type="number" id="inputPurRate" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
-                </div>
-              </div>
+            <div class="pur-items-wrap" id="purItemsContainer"></div>
+            <div class="pur-item-actions">
+              <button type="button" class="btn-add-item-row" id="addPurRowBtn">+ Add Item Row</button>
               <button type="button" class="btn btn-add-purchase btn-add-entry" id="addPurBtn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span id="addPurBtnText">Add Purchase</span>
+                <span id="addPurBtnText">Save Purchase</span>
               </button>
             </div>
 
@@ -1671,11 +1898,21 @@
   var elPurFormWrap = document.getElementById("purFormWrap");
   var elInputPartyName = document.getElementById("inputPartyName");
   var elPartySuggestions = document.getElementById("partySuggestions");
-  var elInputPurProduct = document.getElementById("inputPurProduct");
-  var elInputPurItems = document.getElementById("inputPurItems");
-  var elInputPurRate = document.getElementById("inputPurRate");
   var elAddPurBtn = document.getElementById("addPurBtn");
   var elAddPurBtnText = document.getElementById("addPurBtnText");
+  var elPurItemsContainer = document.getElementById("purItemsContainer");
+  var elAddPurRowBtn = document.getElementById("addPurRowBtn");
+  var elInputOpeningStock = document.getElementById("inputOpeningStock");
+  var elOpeningStockTag = document.getElementById("openingStockTag");
+  var elStockPurVal = document.getElementById("stockPurVal");
+  var elStockSaleVal = document.getElementById("stockSaleVal");
+  var elStockBalCell = document.getElementById("stockBalCell");
+  var elStockBalVal = document.getElementById("stockBalVal");
+  var elP2OpenStockVal = document.getElementById("p2OpenStockVal");
+  var elP2PurStockVal = document.getElementById("p2PurStockVal");
+  var elP2SaleStockVal = document.getElementById("p2SaleStockVal");
+  var elP2BalStockWrap = document.getElementById("p2BalStockWrap");
+  var elP2BalStockVal = document.getElementById("p2BalStockVal");
   var elPurTotalFormula = document.getElementById("purTotalFormula");
   var elPurTotalPreviewVal = document.getElementById("purTotalPreviewVal");
   var elPurPreviewWordsText = document.getElementById("purPreviewWordsText");
@@ -1935,7 +2172,7 @@
   }
 
   function makeEmptyDay() {
-    return { sales: [], purchases: [], note: "", closed: false, autoClosed: false, closedAt: null };
+    return { sales: [], purchases: [], note: "", openingStock: null, closed: false, autoClosed: false, closedAt: null };
   }
 
   function loadAndMigrateStore() {
@@ -2283,11 +2520,16 @@
     elPmUpiField.style.display = (pmMode === "upi" || pmMode === "split") ? "block" : "none";
   }
 
+  function hasExplicitOpening(d) {
+    return !!(d && d.openingStock !== null && d.openingStock !== undefined && d.openingStock !== "");
+  }
+
   function hasDayData(d) {
     if (!d) return false;
     return (Array.isArray(d.sales) && d.sales.length > 0) ||
            (Array.isArray(d.purchases) && d.purchases.length > 0) ||
-           (d.note && d.note.trim().length > 0);
+           (d.note && d.note.trim().length > 0) ||
+           hasExplicitOpening(d);
   }
 
   function getDay(dateStr) {
@@ -2337,10 +2579,39 @@
     return { count: arr.length, amt: amt, qty: qty, avg: qty > 0 ? amt / qty : 0 };
   }
 
+  function computeStockForDate(dateStr) {
+    var keys = Object.keys(daysStore).filter(function (k) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(k) && k <= dateStr && hasDayData(daysStore[k]);
+    });
+    if (keys.indexOf(dateStr) === -1) keys.push(dateStr);
+    keys.sort();
+    var runningClosing = 0;
+    var targetOpen = 0;
+    var targetIsAuto = true;
+    var targetClose = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var kd = getDay(k);
+      var ks = sumEntries(kd.sales);
+      var kp = sumEntries(kd.purchases);
+      var isManual = hasExplicitOpening(kd);
+      var openVal = isManual ? parseNum(kd.openingStock) : runningClosing;
+      var closeVal = openVal + kp.qty - ks.qty;
+      runningClosing = closeVal;
+      if (k === dateStr) {
+        targetOpen = openVal;
+        targetIsAuto = !isManual;
+        targetClose = closeVal;
+      }
+    }
+    return { openingStock: targetOpen, openingIsAuto: targetIsAuto, closingStock: targetClose };
+  }
+
   function computeDayStats(dateStr) {
     var d = getDay(dateStr);
     var s = sumEntries(d.sales);
     var p = sumEntries(d.purchases);
+    var stk = computeStockForDate(dateStr);
     var avgMargin = (s.qty > 0 && p.qty > 0) ? (s.avg - p.avg) : 0;
     var avgMarginPct = (p.avg > 0 && s.qty > 0) ? (avgMargin / p.avg) * 100 : 0;
     return {
@@ -2351,9 +2622,12 @@
       closedAt: d.closedAt || null,
       saleAmt: s.amt, saleItems: s.qty, saleAvg: s.avg, saleCount: s.count,
       purAmt: p.amt, purItems: p.qty, purAvg: p.avg, purCount: p.count,
+      openingStock: stk.openingStock,
+      openingIsAuto: stk.openingIsAuto,
+      closingStock: stk.closingStock,
       avgMargin: avgMargin, avgMarginPct: avgMarginPct,
       netDiff: s.amt - p.amt,
-      itemBalance: p.qty - s.qty,
+      itemBalance: stk.closingStock,
       turnover: s.amt + p.amt,
       totalItems: s.qty + p.qty,
       hasData: hasDayData(d)
@@ -2381,15 +2655,89 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function createPurItemRow(prod, qty, rate) {
+    var row = document.createElement("div");
+    row.className = "pur-item-row";
+    row.innerHTML =
+      '<div class="field pi-prod-field">' +
+        '<label>వివరము (Product)</label>' +
+        '<input type="text" class="input-control pi-prod" placeholder="e.g., Water 1L / Thums Up">' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>Items</label>' +
+        '<input type="number" class="input-control pi-qty" inputmode="decimal" min="0" step="any" placeholder="0">' +
+      '</div>' +
+      '<div class="field">' +
+        '<label>రేటు (&#8377;)</label>' +
+        '<div class="input-wrap">' +
+          '<span class="input-prefix">&#8377;</span>' +
+          '<input type="number" class="input-control has-prefix pi-rate" inputmode="decimal" min="0" step="any" placeholder="0">' +
+        '</div>' +
+      '</div>' +
+      '<div class="field pi-total-wrap">' +
+        '<label>Total</label>' +
+        '<div class="pi-total-box">&#8377;0</div>' +
+      '</div>' +
+      '<div class="pi-del-wrap">' +
+        '<button type="button" class="pi-del-btn" title="Remove row" aria-label="Remove item row">&times;</button>' +
+      '</div>';
+    if (prod) row.querySelector(".pi-prod").value = prod;
+    if (qty !== undefined && qty !== null && qty !== "") row.querySelector(".pi-qty").value = qty;
+    if (rate !== undefined && rate !== null && rate !== "") row.querySelector(".pi-rate").value = rate;
+    elPurItemsContainer.appendChild(row);
+    updatePurRowDelButtons();
+    return row;
+  }
+
+  function updatePurRowDelButtons() {
+    var rows = elPurItemsContainer.querySelectorAll(".pur-item-row");
+    for (var i = 0; i < rows.length; i++) {
+      var btn = rows[i].querySelector(".pi-del-btn");
+      if (btn) btn.disabled = rows.length <= 1 || editingIndex >= 0 || !!getDay(selectedDate).closed;
+    }
+    elAddPurRowBtn.style.display = (editingIndex >= 0 && activeMode === "purchase") ? "none" : "inline-flex";
+  }
+
+  function resetPurItemRows(rowsData) {
+    elPurItemsContainer.innerHTML = "";
+    if (Array.isArray(rowsData) && rowsData.length > 0) {
+      for (var i = 0; i < rowsData.length; i++) {
+        createPurItemRow(rowsData[i].name || "", rowsData[i].qty || "", rowsData[i].rate || "");
+      }
+    } else {
+      createPurItemRow("", "", "");
+    }
+    updatePurRowDelButtons();
+  }
+
+  function getPurFormRowsData() {
+    var rows = elPurItemsContainer.querySelectorAll(".pur-item-row");
+    var list = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var prod = (r.querySelector(".pi-prod").value || "").trim();
+      var qty = parseNum(r.querySelector(".pi-qty").value);
+      var rate = parseNum(r.querySelector(".pi-rate").value);
+      var lineTotal = qty * rate;
+      list.push({ name: prod, qty: qty, rate: rate, amount: lineTotal, el: r });
+    }
+    return list;
+  }
+
+  function getPurFormGrandTotal() {
+    var rows = getPurFormRowsData();
+    var sum = 0;
+    for (var i = 0; i < rows.length; i++) sum += rows[i].amount;
+    return sum;
+  }
+
   function cancelEdit() {
     editingIndex = -1;
     elInputItemName.value = "";
     elInputAmount.value = "";
     elInputQty.value = "";
     elInputPartyName.value = "";
-    elInputPurProduct.value = "";
-    elInputPurItems.value = "";
-    elInputPurRate.value = "";
+    resetPurItemRows();
     elInputPartyCell.value = "";
     elInputPartyAddr.value = "";
     elInputPurCash.value = "";
@@ -2421,9 +2769,12 @@
     elAddEntryBtn.disabled = isClosed;
 
     elInputPartyName.disabled = isClosed;
-    elInputPurProduct.disabled = isClosed;
-    elInputPurItems.disabled = isClosed;
-    elInputPurRate.disabled = isClosed;
+    var piInputs = elPurItemsContainer.querySelectorAll("input");
+    for (var piIdx = 0; piIdx < piInputs.length; piIdx++) {
+      piInputs[piIdx].disabled = isClosed;
+    }
+    elAddPurRowBtn.disabled = isClosed;
+    updatePurRowDelButtons();
     elInputPartyCell.disabled = isClosed;
     elInputPartyAddr.disabled = isClosed;
     elInputPurCash.disabled = isClosed;
@@ -2447,7 +2798,7 @@
       elAddEntryBtn.className = "btn btn-add-entry btn-add-sale";
       elAddEntryBtnText.textContent = "Add Sale";
       elAddPurBtn.className = "btn btn-add-entry btn-add-purchase";
-      elAddPurBtnText.textContent = "Add Purchase";
+      elAddPurBtnText.textContent = "Save Purchase";
     }
   }
 
@@ -2478,9 +2829,7 @@
     } else {
       var rateVal = (typeof item.rate === "number" && item.rate >= 0) ? item.rate : (item.qty > 0 ? item.amount / item.qty : 0);
       elInputPartyName.value = item.party || "";
-      elInputPurProduct.value = item.name || "";
-      elInputPurItems.value = item.qty || "";
-      elInputPurRate.value = rateVal ? Number(rateVal.toFixed(2)) : "";
+      resetPurItemRows([{ name: item.name || "", qty: item.qty || "", rate: rateVal ? Number(rateVal.toFixed(2)) : "" }]);
       elInputPartyCell.value = item.cell || "";
       elInputPartyAddr.value = item.addr || "";
       var piEdit = getEntryPaidInfo(item);
@@ -2502,14 +2851,21 @@
     elPreviewAvgText.textContent = "Preview Avg / Item: " + formatINR(avg, 2);
     elPreviewWordsText.textContent = numberToIndianWords(amt);
 
-    var pItems = parseNum(elInputPurItems.value);
-    var pRate = parseNum(elInputPurRate.value);
-    var pTotal = pItems * pRate;
+    var pRows = getPurFormRowsData();
+    var pTotal = 0;
+    var pItemsSum = 0;
+    for (var ri = 0; ri < pRows.length; ri++) {
+      var pr = pRows[ri];
+      pTotal += pr.amount;
+      pItemsSum += pr.qty;
+      var box = pr.el.querySelector(".pi-total-box");
+      if (box) box.textContent = formatINR(pr.amount, pr.amount % 1 === 0 ? 0 : 2);
+    }
     var pCash = (purPayMode === "cash" || purPayMode === "split") ? parseNum(elInputPurCash.value) : 0;
     var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
     var pPaid = pCash + pUpi;
     var pBal = pTotal - pPaid;
-    elPurTotalFormula.textContent = "Total: " + formatINR(pTotal, pTotal % 1 === 0 ? 0 : 2) + " • Advance: " + formatINR(pPaid, pPaid % 1 === 0 ? 0 : 2) + (purPayMode === "split" ? " (C:" + formatINR(pCash, 0) + " + U:" + formatINR(pUpi, 0) + ")" : "");
+    elPurTotalFormula.textContent = pRows.length + (pRows.length === 1 ? " item row" : " item rows") + " (" + formatQty(pItemsSum) + " qty) • Total: " + formatINR(pTotal, pTotal % 1 === 0 ? 0 : 2) + " • Advance: " + formatINR(pPaid, pPaid % 1 === 0 ? 0 : 2) + (purPayMode === "split" ? " (C:" + formatINR(pCash, 0) + " + U:" + formatINR(pUpi, 0) + ")" : "");
     elPurTotalPreviewVal.textContent = "Bal: " + formatINR(pBal, pBal % 1 === 0 ? 0 : 2);
     elPurPreviewWordsText.textContent = numberToIndianWords(pTotal);
   }
@@ -2535,7 +2891,8 @@
     var html = "";
     var grandPurAmt = 0;
     var grandPurQty = 0;
-    for (var i = 0; i < list.length; i++) {
+    for (var loopIdx = 0; loopIdx < list.length; loopIdx++) {
+      var i = isSale ? (list.length - 1 - loopIdx) : loopIdx;
       var item = list[i];
       var avg = item.qty > 0 ? item.amount / item.qty : 0;
       var isRowEditing = editingIndex === i && !isClosed;
@@ -2726,8 +3083,25 @@
       elSummaryWords.textContent = "Purchase Excess: " + numberToIndianWords(Math.abs(t.netDiff));
     }
 
-    elItemBalance.textContent = (t.itemBalance > 0 ? "+" : "") + formatQty(t.itemBalance);
-    elItemBalanceSub.textContent = t.itemBalance > 0 ? "Items remaining" : (t.itemBalance < 0 ? "Sold > Purchased" : "Purchased \u2212 Sold");
+    elOpeningStockTag.textContent = t.openingIsAuto ? "Auto" : "Manual";
+    elOpeningStockTag.className = "stock-tag" + (t.openingIsAuto ? "" : " manual");
+    if (document.activeElement !== elInputOpeningStock) {
+      elInputOpeningStock.value = t.openingStock > 0 || !t.openingIsAuto ? String(Number(t.openingStock.toFixed(2))) : "";
+    }
+    elInputOpeningStock.disabled = !!t.closed;
+    elStockPurVal.textContent = formatQty(t.purItems);
+    elStockSaleVal.textContent = formatQty(t.saleItems);
+    elStockBalVal.textContent = formatQty(t.closingStock);
+    elStockBalCell.className = "stock-cell stock-bal" + (t.closingStock < 0 ? " neg" : "");
+
+    elP2OpenStockVal.textContent = formatQty(t.openingStock);
+    elP2PurStockVal.textContent = formatQty(t.purItems);
+    elP2SaleStockVal.textContent = formatQty(t.saleItems);
+    elP2BalStockVal.textContent = formatQty(t.closingStock);
+    elP2BalStockWrap.className = t.closingStock < 0 ? "neg" : "pos";
+
+    elItemBalance.textContent = formatQty(t.closingStock);
+    elItemBalanceSub.textContent = "Open " + formatQty(t.openingStock) + " + Pur " + formatQty(t.purItems) + " \u2212 Sold " + formatQty(t.saleItems);
     elTotalTurnover.textContent = formatINR(t.turnover, t.turnover % 1 === 0 ? 0 : 2);
     elTotalItemsCount.textContent = formatQty(t.totalItems) + " total items";
 
@@ -2786,52 +3160,80 @@
       var party = (elInputPartyName.value || "").trim();
       var pCell = (elInputPartyCell.value || "").trim();
       var pAddr = (elInputPartyAddr.value || "").trim();
-      var product = (elInputPurProduct.value || "").trim();
-      var pItems = parseNum(elInputPurItems.value);
-      var pRate = parseNum(elInputPurRate.value);
-      var pTotal = pItems * pRate;
-      var pCash = (purPayMode === "cash" || purPayMode === "split") ? parseNum(elInputPurCash.value) : 0;
-      var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
-      if (pItems <= 0 || pRate <= 0) {
+      var allRows = getPurFormRowsData();
+      var validRows = [];
+      for (var ri = 0; ri < allRows.length; ri++) {
+        var r = allRows[ri];
+        if (!r.name && r.qty <= 0 && r.rate <= 0) continue;
+        if (r.qty <= 0 || r.rate <= 0) {
+          showToast("Row " + (ri + 1) + ": enter items and rate");
+          var focusEl = r.qty <= 0 ? r.el.querySelector(".pi-qty") : r.el.querySelector(".pi-rate");
+          if (focusEl) focusEl.focus();
+          return;
+        }
+        validRows.push(r);
+      }
+      if (validRows.length === 0) {
         showToast("Enter items and rate");
-        if (pItems <= 0) elInputPurItems.focus(); else elInputPurRate.focus();
+        var firstQty = elPurItemsContainer.querySelector(".pi-qty");
+        if (firstQty) firstQty.focus();
         return;
       }
+      var billTotal = 0;
+      for (var vi = 0; vi < validRows.length; vi++) billTotal += validRows[vi].amount;
+      var pCash = (purPayMode === "cash" || purPayMode === "split") ? parseNum(elInputPurCash.value) : 0;
+      var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
+
       if (editingIndex >= 0 && day.purchases[editingIndex]) {
+        var er = validRows[0];
         day.purchases[editingIndex].party = party;
         day.purchases[editingIndex].cell = pCell;
         day.purchases[editingIndex].addr = pAddr;
-        day.purchases[editingIndex].name = product;
-        day.purchases[editingIndex].qty = pItems;
-        day.purchases[editingIndex].rate = pRate;
-        day.purchases[editingIndex].amount = pTotal;
+        day.purchases[editingIndex].name = er.name;
+        day.purchases[editingIndex].qty = er.qty;
+        day.purchases[editingIndex].rate = er.rate;
+        day.purchases[editingIndex].amount = er.amount;
         day.purchases[editingIndex].payMode = purPayMode;
         day.purchases[editingIndex].cashPaid = pCash;
         day.purchases[editingIndex].upiPaid = pUpi;
         editingIndex = -1;
         showToast("Purchase entry updated");
       } else {
-        day.purchases.push({
-          id: "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-          party: party,
-          cell: pCell,
-          addr: pAddr,
-          name: product,
-          qty: pItems,
-          rate: pRate,
-          amount: pTotal,
-          payMode: purPayMode,
-          cashPaid: pCash,
-          upiPaid: pUpi
-        });
-        showToast("Purchase entry saved");
+        var billId = "b_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        var remCash = pCash;
+        var remUpi = pUpi;
+        for (var si = 0; si < validRows.length; si++) {
+          var sr = validRows[si];
+          var isLast = si === validRows.length - 1;
+          var shareCash = 0;
+          var shareUpi = 0;
+          if (billTotal > 0) {
+            shareCash = isLast ? Number(remCash.toFixed(2)) : Number((pCash * (sr.amount / billTotal)).toFixed(2));
+            shareUpi = isLast ? Number(remUpi.toFixed(2)) : Number((pUpi * (sr.amount / billTotal)).toFixed(2));
+            remCash -= shareCash;
+            remUpi -= shareUpi;
+          }
+          day.purchases.push({
+            id: "p_" + Date.now() + "_" + si + "_" + Math.floor(Math.random() * 1000),
+            billId: billId,
+            party: party,
+            cell: pCell,
+            addr: pAddr,
+            name: sr.name,
+            qty: sr.qty,
+            rate: sr.rate,
+            amount: sr.amount,
+            payMode: purPayMode,
+            cashPaid: shareCash,
+            upiPaid: shareUpi
+          });
+        }
+        showToast(validRows.length === 1 ? "Purchase entry saved" : validRows.length + " purchase items saved");
       }
       elInputPartyName.value = "";
       elInputPartyCell.value = "";
       elInputPartyAddr.value = "";
-      elInputPurProduct.value = "";
-      elInputPurItems.value = "";
-      elInputPurRate.value = "";
+      resetPurItemRows();
       elInputPurCash.value = "";
       elInputPurUpi.value = "";
       setPurPayMode("cash");
@@ -3073,7 +3475,8 @@
     lines.push("", "*SUMMARY*");
     lines.push("Avg Margin / Item: " + (t.avgMargin > 0 ? "+" : "") + formatINR(t.avgMargin, 2) + (t.purAvg > 0 && t.saleItems > 0 ? " (" + t.avgMarginPct.toFixed(1) + "%)" : ""));
     lines.push((t.netDiff >= 0 ? "Sale - Purchase: " : "Purchase Excess: ") + formatINR(t.netDiff, t.netDiff % 1 === 0 ? 0 : 2));
-    lines.push("Item Balance: " + formatQty(t.itemBalance));
+    lines.push("Opening Stock: " + formatQty(t.openingStock) + " | +Pur: " + formatQty(t.purItems) + " | -Sold: " + formatQty(t.saleItems));
+    lines.push("Balance Stock: " + formatQty(t.closingStock));
     lines.push("In Words: " + numberToIndianWords(Math.abs(t.netDiff)));
     return lines.join("\n");
   }
@@ -3196,11 +3599,45 @@
   elInputItemName.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); elInputAmount.focus(); } });
   elAddEntryBtn.addEventListener("click", submitEntry);
   elAddPurBtn.addEventListener("click", submitEntry);
-  [elInputPurItems, elInputPurRate].forEach(function (el) {
-    el.addEventListener("input", renderPreview);
-    el.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); submitEntry(); } });
+  elAddPurRowBtn.addEventListener("click", function () {
+    var nr = createPurItemRow("", "", "");
+    renderPreview();
+    var p = nr.querySelector(".pi-prod");
+    if (p) p.focus();
   });
-  elInputPartyName.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); elInputPurProduct.focus(); } });
+  elPurItemsContainer.addEventListener("input", function () {
+    renderPreview();
+  });
+  elPurItemsContainer.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" && (ev.target.classList.contains("pi-qty") || ev.target.classList.contains("pi-rate"))) {
+      ev.preventDefault();
+      submitEntry();
+    }
+  });
+  elPurItemsContainer.addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".pi-del-btn");
+    if (!btn || btn.disabled) return;
+    var row = btn.closest(".pur-item-row");
+    if (row && elPurItemsContainer.querySelectorAll(".pur-item-row").length > 1) {
+      row.remove();
+      updatePurRowDelButtons();
+      renderPreview();
+    }
+  });
+  elInputOpeningStock.addEventListener("input", function () {
+    if (getDay(selectedDate).closed) return;
+    var day = ensureDay(selectedDate);
+    var raw = (elInputOpeningStock.value || "").trim();
+    if (raw === "") {
+      day.openingStock = null;
+    } else {
+      day.openingStock = Math.max(0, parseNum(raw));
+    }
+    cleanupDayIfEmpty(selectedDate);
+    saveStore();
+    refreshAll();
+  });
+  elInputPartyName.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); var fp = elPurItemsContainer.querySelector(".pi-prod"); if (fp) fp.focus(); } });
   function autoFillPartyDetails() {
     var typed = (elInputPartyName.value || "").trim().toLowerCase();
     if (!typed) return;
@@ -3212,7 +3649,7 @@
   }
   elInputPartyName.addEventListener("change", autoFillPartyDetails);
   elInputPartyName.addEventListener("blur", autoFillPartyDetails);
-  elInputPurProduct.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); elInputPurItems.focus(); } });
+  // Dynamic purchase row keydown handled via event delegation on elPurItemsContainer
   [elInputPurCash, elInputPurUpi].forEach(function (el) { el.addEventListener("input", renderPreview); });
 
   elPurPayModeRow.addEventListener("click", function (ev) {
@@ -3222,13 +3659,13 @@
   });
 
   document.getElementById("purCashFullBtn").addEventListener("click", function () {
-    var tot = parseNum(elInputPurItems.value) * parseNum(elInputPurRate.value);
+    var tot = getPurFormGrandTotal();
     elInputPurCash.value = tot > 0 ? Number(tot.toFixed(2)) : "";
     renderPreview();
   });
 
   document.getElementById("purUpiFullBtn").addEventListener("click", function () {
-    var tot = parseNum(elInputPurItems.value) * parseNum(elInputPurRate.value);
+    var tot = getPurFormGrandTotal();
     elInputPurUpi.value = tot > 0 ? Number(tot.toFixed(2)) : "";
     renderPreview();
   });
@@ -3422,7 +3859,8 @@
   elReportMonthInput.value = getTodayISO().slice(0, 7);
   syncPartySuggestions();
   renderPreview();
-  refreshAll();
+  resetPurItemRows();
+    refreshAll();
   if (autoClosedCount > 0) {
     showToast(autoClosedCount + " past " + (autoClosedCount === 1 ? "day" : "days") + " auto-closed");
   }
