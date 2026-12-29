@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sales &amp; Purchase Entry Calculator</title>
 <style>
   :root {
@@ -592,13 +592,13 @@
 
   /* Authentic Telugu Ruled Paper Bill-Book Pad (matches image_d491d5.jpg) */
   .paper-pad {
-    background: linear-gradient(180deg, #fefdfb 0%, #f9f7f2 100%);
-    border: 2px solid #1e3a8a;
-    border-radius: 6px;
-    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.12);
-    padding: 12px 10px 10px;
+    background: #f7f7f4;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+    padding: 16px 14px 12px;
     margin-bottom: 10px;
-    color: #1e3a8a;
+    color: #1d448f;
   }
 
   .paper-pad-top {
@@ -686,27 +686,40 @@
     width: 100%;
     min-width: 310px;
     border-collapse: collapse;
-    border: 2px solid #1e3a8a;
-    background: rgba(255, 255, 255, 0.72);
+    border-top: 2px solid #1d448f;
+    border-bottom: 2px solid #1d448f;
+    border-left: none;
+    border-right: none;
+    background: transparent;
   }
 
   .paper-grid th {
-    border: 1.5px solid #1e3a8a;
-    padding: 6px 4px;
-    font-size: 0.76rem;
+    border-top: 2px solid #1d448f;
+    border-bottom: 2px solid #1d448f;
+    border-left: 1.5px solid #1d448f;
+    border-right: 1.5px solid #1d448f;
+    padding: 7px 4px;
+    font-size: 0.86rem;
     font-weight: 900;
-    color: #1e3a8a;
-    background: rgba(239, 246, 255, 0.65);
+    color: #1d448f;
+    background: transparent;
     text-align: center;
     white-space: nowrap;
   }
+  .paper-grid th:first-child { border-left: none; }
+  .paper-grid th:last-child { border-right: none; }
 
   .paper-grid td {
-    border: 1.5px solid #1e3a8a;
+    border-top: 1.5px solid #1d448f;
+    border-bottom: 1.5px solid #1d448f;
+    border-left: 1.5px solid #1d448f;
+    border-right: 1.5px solid #1d448f;
     padding: 0;
-    height: 36px;
+    height: 31px;
     vertical-align: middle;
   }
+  .paper-grid td:first-child { border-left: none; }
+  .paper-grid td:last-child { border-right: none; }
 
   .paper-grid td.pg-no {
     width: 34px;
@@ -742,7 +755,7 @@
 
   .paper-cell-input {
     width: 100%;
-    height: 34px;
+    height: 29px;
     border: none;
     background: transparent;
     padding: 2px 6px;
@@ -778,16 +791,20 @@
   }
 
   .paper-grid tfoot td {
-    height: 33px;
-    padding: 0 7px;
-    font-size: 0.8rem;
+    height: 32px;
+    padding: 0 6px;
+    font-size: 0.82rem;
     font-weight: 900;
-    color: #1e3a8a;
+    color: #1d448f;
   }
 
   .paper-grid tfoot td.pg-foot-lbl {
-    text-align: right;
-    background: rgba(239, 246, 255, 0.55);
+    text-align: left;
+    padding: 0 6px;
+    background: transparent;
+    font-size: 0.82rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   .paper-grid tfoot td.pg-foot-val {
@@ -854,102 +871,217 @@
     color: #ffffff;
   }
 
-  /* Multi-item Purchase Rows */
-  .pur-items-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  /* Colorful Mobile Purchase Form (matches 670832.jpg) */
+  .mp-form { display: flex; flex-direction: column; gap: 11px; }
+  .mp-party-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; }
+  .mp-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .mp-field label { font-size: 0.72rem; font-weight: 900; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-lbl-indigo { color: #4338ca; } .mp-lbl-indigo span { color: #64748b; font-weight: 700; }
+  .mp-lbl-rose { color: #be123c; } .mp-lbl-rose span { color: #64748b; font-weight: 700; }
+  .mp-lbl-green { color: #047857; } .mp-lbl-green span { color: #64748b; font-weight: 700; }
+  .mp-lbl-purple { color: #6d28d9; } .mp-lbl-purple span { color: #64748b; font-weight: 700; }
+  .mp-lbl-blue { color: #0369a1; } .mp-lbl-amber { color: #b45309; }
+  .mp-input { width: 100%; height: 40px; padding: 0 11px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-family: inherit; font-size: 0.84rem; font-weight: 700; color: #0f172a; box-sizing: border-box; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+  .mp-input.b-indigo { border-color: #c7d2fe; } .mp-input.b-rose { border-color: #fecdd3; } .mp-input.b-green { border-color: #a7f3d0; }
+  .mp-input.b-purple { border-color: #ddd6fe; } .mp-input.b-blue { border-color: #bae6fd; } .mp-input.b-amber { border-color: #fde68a; }
+  .mp-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+  .mp-input:disabled { opacity: 0.6; }
 
-  .pur-item-row {
-    display: grid;
-    grid-template-columns: 1.55fr 0.72fr 0.85fr 0.82fr 30px;
-    gap: 6px;
-    align-items: end;
-    padding: 8px;
-    border-radius: 11px;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-  }
+  .mp-quick-box { display: flex; flex-direction: column; gap: 7px; }
+  .mp-quick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mp-quick-title { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #92400e; }
+  .mp-cust-btn { padding: 4px 12px; border-radius: 999px; border: 1px solid #f59e0b; background: #fef08a; color: #854d0e; font-family: inherit; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+  .mp-chips-scroll { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding-bottom: 3px; -webkit-overflow-scrolling: touch; }
+  .mp-chip { flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; border: 1px solid transparent; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .mp-chip:active { transform: scale(0.95); }
+  .mp-chip.c0 { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; }
+  .mp-chip.c1 { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+  .mp-chip.c2 { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+  .mp-chip.c3 { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+  .mp-chip.c4 { background: #e0e7ff; border-color: #a5b4fc; color: #3730a3; }
 
-  .pur-item-row .pi-total-box {
-    min-height: 40px;
+  .mp-tbl-card {
+    border: 2px solid #1d448f;
     border-radius: 10px;
-    background: #fff7ed;
-    border: 1px solid #fdba74;
-    color: #9a3412;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(29, 68, 143, 0.10);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mp-tbl {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #ffffff;
+  }
+  .mp-tbl thead th {
+    background: #eff4ff;
+    color: #1d448f;
+    border-bottom: 2px solid #1d448f;
+    border-right: 1px solid #93c5fd;
+    padding: 9px 4px;
     font-size: 0.78rem;
     font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .mp-tbl thead th:last-child { border-right: none; }
+  .mp-tbl tbody tr {
+    border-bottom: 1px solid #bfdbfe;
+  }
+  .mp-tbl tbody tr:nth-child(even) {
+    background: #f8fbff;
+  }
+  .mp-tbl tbody td {
+    border-right: 1px solid #bfdbfe;
+    padding: 2px 3px;
+    height: 40px;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  .mp-tbl tbody td:last-child { border-right: none; }
+  .mp-tbl td.mp-no {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #1d448f;
+  }
+  .mp-cell-in {
+    display: block;
+    width: 100%;
+    height: 36px;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0 5px;
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0f172a;
+    box-sizing: border-box;
+    outline: none;
+    border-radius: 5px;
+  }
+  .mp-cell-in::placeholder { color: #94a3b8; font-weight: 600; }
+  .mp-cell-in.center { text-align: center; padding: 0 2px; }
+  .mp-cell-in.num { text-align: right; padding: 0 4px; }
+  .mp-cell-in:focus { background: #eff6ff; border-color: #60a5fa; }
+  .mp-amt-wrap {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding: 0 8px;
-    white-space: nowrap;
+    gap: 3px;
+    width: 100%;
+    padding-right: 4px;
+    box-sizing: border-box;
   }
-
-  .pi-del-btn {
-    width: 30px;
-    height: 40px;
-    border-radius: 9px;
-    border: 1px solid #fecdd3;
-    background: #fff1f2;
-    color: #e11d48;
-    font-size: 1.15rem;
+  .mp-amt-txt {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mp-amt-txt.empty { color: #059669; }
+  .mp-row-del {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    color: #f43f5e;
+    font-size: 1rem;
     font-weight: 900;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     padding: 0;
-  }
-
-  .pi-del-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-  }
-
-  .pur-item-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 2px;
-    flex-wrap: wrap;
-  }
-
-  .btn-add-item-row {
+    line-height: 1;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 7px 12px;
+    justify-content: center;
+  }
+  .mp-row-del:disabled { opacity: 0.2; cursor: not-allowed; }
+  .mp-tbl tfoot tr {
+    background: #eff4ff;
+    border-top: 1.5px solid #1d448f;
+  }
+  .mp-tbl tfoot td {
+    border-right: 1px solid #93c5fd;
+    padding: 6px 5px;
+    height: 34px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #1d448f;
+    vertical-align: middle;
+  }
+  .mp-tbl tfoot td:last-child { border-right: none; }
+  .mp-add-row-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 10px;
     border-radius: 999px;
-    border: 1.5px dashed #1e3a8a;
-    background: #eff6ff;
-    color: #1e3a8a;
+    border: none;
+    background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+    color: #ffffff;
     font-family: inherit;
-    font-size: 0.76rem;
-    font-weight: 800;
+    font-size: 0.72rem;
+    font-weight: 900;
     cursor: pointer;
+    white-space: nowrap;
+  }
+  .mp-add-row-pill:disabled { opacity: 0.4; }
+  .mp-qty-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 0 8px; border-radius: 999px; background: #facc15; color: #422006; font-size: 0.78rem; font-weight: 900; }
+
+  .mp-extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mp-extra-card { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 9px 10px; border-radius: 14px; border: 1.5px solid #e2e8f0; }
+  .mp-extra-card.old-bal { background: #fff1f2; border-color: #fecdd3; }
+  .mp-extra-card.auto-chg { background: #f5f3ff; border-color: #ddd6fe; }
+  .mp-extra-lbl { display: flex; flex-direction: column; gap: 1px; font-size: 0.72rem; font-weight: 900; line-height: 1.15; }
+  .mp-extra-card.old-bal .mp-extra-lbl { color: #be123c; }
+  .mp-extra-card.auto-chg .mp-extra-lbl { color: #5b21b6; }
+  .mp-extra-lbl small { font-size: 0.62rem; font-weight: 700; opacity: 0.85; }
+  .mp-extra-inp-wrap { display: flex; align-items: center; gap: 3px; background: #fff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 0 7px; height: 36px; min-width: 78px; max-width: 96px; }
+  .mp-extra-inp-wrap span { font-size: 0.78rem; font-weight: 900; color: #be123c; }
+  .mp-extra-card.auto-chg .mp-extra-inp-wrap span { color: #6d28d9; }
+  .mp-extra-inp-wrap input { width: 100%; border: none; background: transparent; font-family: inherit; font-size: 0.84rem; font-weight: 800; color: #0f172a; text-align: right; outline: none; }
+
+  .mp-pay-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mp-pay-bar .pay-mode-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; width: 100%; }
+  .mp-pay-bar .pay-pill { padding: 7px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; border: 1.5px solid #e2e8f0; background: #fff; color: #334155; white-space: nowrap; }
+  .mp-pay-bar .pay-pill.active-cash { background: #059669; border-color: #059669; color: #fff; }
+  .mp-pay-bar .pay-pill.active-upi { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .mp-pay-bar .pay-pill.active-split { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .mp-pay-bar .pay-pill.active-credit { background: #e11d48; border-color: #e11d48; color: #fff; }
+  .mp-remarks-in { flex: 1 1 100%; width: 100%; min-width: 0; height: 38px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #fff; padding: 0 10px; font-family: inherit; font-size: 0.78rem; font-weight: 700; color: #0f172a; outline: none; }
+
+  .mp-summary-cards { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; }
+  .mp-scard { border-radius: 14px; padding: 11px 10px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-height: 82px; box-shadow: 0 6px 14px rgba(15,23,42,0.14); }
+  .mp-scard.grand { background: linear-gradient(135deg,#059669 0%,#0d9488 100%); }
+  .mp-scard.paid { background: linear-gradient(135deg,#f59e0b 0%,#ea580c 100%); }
+  .mp-scard.bal { background: linear-gradient(135deg,#e11d48 0%,#ec4899 100%); }
+  .mp-scard.bal.settled { background: linear-gradient(135deg,#0284c7 0%,#059669 100%); }
+  .mp-scard-lbl { font-size: 0.63rem; font-weight: 900; letter-spacing: 0.03em; text-transform: uppercase; opacity: 0.95; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .mp-scard-val { font-size: clamp(0.88rem, 3.6vw, 1.14rem); font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-paid-box { display: flex; align-items: center; gap: 3px; background: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.45); border-radius: 9px; padding: 0 7px; height: 32px; }
+  .mp-paid-box span { font-size: 0.82rem; font-weight: 900; color: #fff; }
+  .mp-paid-box input { width: 100%; border: none; background: transparent; color: #fff; font-family: inherit; font-size: 0.92rem; font-weight: 900; text-align: right; outline: none; }
+  .mp-paid-box input::placeholder { color: rgba(255,255,255,0.8); }
+  .mp-mini-full { background: rgba(255,255,255,0.28); border: 1px solid rgba(255,255,255,0.55); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 0.58rem; font-weight: 900; cursor: pointer; text-transform: none; }
+
+  @media (max-width: 480px) {
+    .mp-extras-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mp-extra-card { flex-direction: column; align-items: stretch; gap: 5px; padding: 8px; }
+    .mp-extra-inp-wrap { max-width: 100%; }
+    .mp-summary-cards { grid-template-columns: 1fr 1.12fr 1fr; gap: 6px; }
+    .mp-scard { padding: 9px 7px; }
+    .mp-scard-val { font-size: 1rem; }
   }
 
-  .btn-add-item-row:hover { background: #dbeafe; }
-
-  @media (max-width: 640px) {
-    .pur-item-row {
-      grid-template-columns: 1fr 1fr;
-    }
-    .pur-item-row .pi-prod-field {
-      grid-column: 1 / -1;
-    }
-    .pur-item-row .pi-total-wrap {
-      grid-column: 1 / 2;
-    }
-    .pur-item-row .pi-del-wrap {
-      display: flex;
-      justify-content: flex-end;
-      align-items: end;
-    }
-  }
+  .qc-modal-list { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; margin: 8px 0; }
+  .qc-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 9px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.8rem; font-weight: 800; }
 
   /* Opening Stock & Balance Bar */
   .stock-bar {
@@ -1501,6 +1633,274 @@
   .modal h3 { font-size: 1rem; font-weight: 900; margin-bottom: 6px; }
   .modal p { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
   .modal-btns { display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* Global mobile box-position & zero-overflow safety */
+  .page-view, .glass, .section-pad, .entry-card, .mp-form, .mp-field, .mp-party-grid > *, .mp-extras-grid > *, .mp-summary-cards > *, .kpi-grid > * {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .mp-bill-sheet-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    position: relative;
+    padding: 10px 10px 6px;
+    color: #1d448f;
+    font-weight: 900;
+  }
+  .mp-bill-sheet-date {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    border-bottom: 1.5px dotted #1d448f;
+  }
+  @media (max-width: 480px) {
+    .mp-bill-sheet-top { justify-content: space-between; }
+    .mp-bill-sheet-date { position: static; }
+    .mp-party-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  }
+  .mp-bill-note-line {
+    padding: 4px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+
+  /* =========================================================
+     Dedicated Mobile Support (320px - 640px phones)
+     ========================================================= */
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .app-shell, .app, main, .page-view {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  @media (max-width: 640px) {
+    /* Prevent iOS Safari zoom on input tap while keeping forms sleek */
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="month"],
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+
+    /* Keep table cell inputs compact visually without clipping */
+    .mp-cell-in,
+    .paper-cell-input {
+      font-size: 14px !important;
+      height: 36px !important;
+      padding: 0 4px !important;
+    }
+
+    .mp-tbl tbody td { height: 42px; }
+    .paper-grid td { height: 38px; }
+
+    /* Comfortable padding on narrow phones + room for bottom pill dock */
+    body {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .glass, .section-pad, .entry-card {
+      padding: 12px 10px !important;
+    }
+
+    /* Date bar stays single crisp row */
+    .date-controls, .date-row {
+      gap: 6px !important;
+    }
+
+    /* Page 2 three-tab switcher fits comfortably on 320px-400px */
+    .entry-top-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+    }
+    .entry-top-strip .mini-stat {
+      padding: 8px 4px !important;
+      min-height: 60px !important;
+      border-radius: 12px !important;
+    }
+    .entry-top-strip .ms-title {
+      font-size: 0.62rem !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .entry-top-strip .ms-val {
+      font-size: 0.86rem !important;
+    }
+    .entry-top-strip .ms-sub {
+      font-size: 0.58rem !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Purchase party grid: 2 neat columns on >=360px, 1 column on super-narrow <340px */
+    .mp-party-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 7px !important;
+    }
+    .mp-input {
+      height: 42px !important;
+      padding: 0 9px !important;
+    }
+
+    /* Smooth touch horizontal scroll on quick chips & tables */
+    .mp-chips-scroll,
+    .mp-tbl-card,
+    .paper-grid-wrap,
+    .bill-table-wrap,
+    .ledger-stm-wrap {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    /* Larger tap targets on buttons */
+    .btn, .pay-pill, .mp-chip, .mp-cust-btn, .btn-add-item-row, .mini-btn {
+      min-height: 36px;
+    }
+
+    /* Keep 3 summary cards legible on narrow screens */
+    .mp-summary-cards {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr) !important;
+      gap: 5px !important;
+    }
+    .mp-scard {
+      padding: 8px 6px !important;
+      min-height: 76px !important;
+      border-radius: 12px !important;
+    }
+    .mp-scard-lbl {
+      font-size: 0.56rem !important;
+    }
+    .mp-scard-val {
+      font-size: 0.88rem !important;
+    }
+    .mp-paid-box {
+      height: 34px !important;
+      padding: 0 5px !important;
+    }
+    .mp-paid-box input {
+      font-size: 14px !important;
+    }
+  }
+
+  @media (max-width: 345px) {
+    .mp-party-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .mp-extras-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+
+  /* High-Contrast Visibility Boost for Purchase & Opening Stock Tables */
+  .mp-tbl thead th {
+    background: #dbeafe !important;
+    color: #0f172a !important;
+    font-size: 0.82rem !important;
+    font-weight: 900 !important;
+    border-bottom: 2px solid #1e3a8a !important;
+    border-right: 1.5px solid #60a5fa !important;
+  }
+  .mp-tbl tbody tr:nth-child(even) {
+    background: #f1f5f9 !important;
+  }
+  .mp-tbl tbody td {
+    border-bottom: 1.5px solid #93c5fd !important;
+    border-right: 1.5px solid #93c5fd !important;
+    height: 44px !important;
+  }
+  .mp-cell-in {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+  }
+  .mp-cell-in::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+  }
+  .mp-amt-txt {
+    color: #0f172a !important;
+    font-size: 0.88rem !important;
+    font-weight: 900 !important;
+  }
+  .mp-tbl td.mp-no {
+    color: #1e3a8a !important;
+    font-size: 0.84rem !important;
+    font-weight: 900 !important;
+  }
+  .mp-tbl tfoot tr {
+    background: #e0ecff !important;
+    border-top: 2px solid #1e3a8a !important;
+  }
+  .mp-tbl tfoot td {
+    color: #0f172a !important;
+    font-size: 0.86rem !important;
+    font-weight: 900 !important;
+    height: 38px !important;
+    border-right: 1.5px solid #60a5fa !important;
+  }
+  .paper-grid th {
+    color: #0f172a !important;
+    background: #dbeafe !important;
+    font-size: 0.84rem !important;
+  }
+  .paper-cell-input {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+  }
+  .mp-input {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    border-width: 1.5px !important;
+  }
+  .mp-input::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+  }
+
+
+  /* Guarantee true HTML table row layout inside Purchase & Opening Stock tables */
+  .mp-tbl tbody tr,
+  .mp-tbl thead tr,
+  .mp-tbl tfoot tr,
+  .paper-grid tbody tr,
+  .paper-grid thead tr,
+  .paper-grid tfoot tr {
+    display: table-row !important;
+  }
+  .mp-tbl th, .mp-tbl td,
+  .paper-grid th, .paper-grid td {
+    display: table-cell !important;
+  }
+  @media (max-width: 640px) {
+    .mp-party-grid {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      gap: 8px !important;
+    }
+  }
+  @media (max-width: 345px) {
+    .mp-party-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1853,94 +2253,158 @@
         </div>
       </div>
 
-      <!-- Purchase Entry Form: Authentic Ruled Telugu Bill-Book Pad -->
+      <!-- Purchase Entry Form: Colorful Mobile Wholesale Bill Form -->
       <div id="purFormWrap" style="display:none;">
-        <div class="paper-pad">
-          <div class="paper-pad-top">
-            <span class="paper-pad-jai">జై శ్రీరామ్</span>
-            <span class="paper-pad-date" id="billPadDateLabel">Date: --</span>
-          </div>
-          <div class="paper-line-row">
-            <label for="inputPartyName">పేరు</label>
-            <input type="text" id="inputPartyName" class="paper-dot-input" list="partySuggestions" placeholder="Party name">
-            <datalist id="partySuggestions"></datalist>
-            <label for="inputPartyCell">సెల్</label>
-            <input type="tel" id="inputPartyCell" class="paper-dot-input" inputmode="tel" placeholder="Phone" style="max-width:130px;">
-          </div>
-          <div class="paper-line-row">
-            <label for="inputPartyAddr">అడ్రస్</label>
-            <input type="text" id="inputPartyAddr" class="paper-dot-input" placeholder="Address (optional)">
+        <div class="mp-form">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.72rem;font-weight:800;color:#4338ca;padding:0 2px;">
+            <span>జై శ్రీరామ్</span>
+            <span id="billPadDateLabel">Date: --</span>
           </div>
 
-          <div class="paper-grid-wrap">
-            <table class="paper-grid">
+          <div class="mp-party-grid">
+            <div class="mp-field">
+              <label for="inputPartyName" class="mp-lbl-indigo">పేరు <span>(Party Name)</span></label>
+              <input type="text" id="inputPartyName" class="mp-input b-indigo" list="partySuggestions" placeholder="Party / Shop Name">
+              <datalist id="partySuggestions"></datalist>
+            </div>
+            <div class="mp-field">
+              <label for="inputPartyCell" class="mp-lbl-rose">సెల్ <span>(Cell)</span></label>
+              <input type="tel" id="inputPartyCell" class="mp-input b-rose" inputmode="tel" placeholder="Phone No.">
+            </div>
+            <div class="mp-field">
+              <label for="inputPartyAddr" class="mp-lbl-green">అడ్రస్ <span>(Address)</span></label>
+              <input type="text" id="inputPartyAddr" class="mp-input b-green" placeholder="Shop / Village / Address">
+            </div>
+            <div class="mp-field">
+              <label for="inputPartyCell2" class="mp-lbl-purple">సెల్ 2 <span>(Alt Phone)</span></label>
+              <input type="tel" id="inputPartyCell2" class="mp-input b-purple" inputmode="tel" placeholder="Alt Phone No.">
+            </div>
+          </div>
+
+          <div class="mp-quick-box">
+            <div class="mp-quick-head">
+              <span class="mp-quick-title">Quick Add Item</span>
+              <button type="button" class="mp-cust-btn" id="quickAddCustBtn">Customize</button>
+            </div>
+            <div class="mp-chips-scroll" id="quickAddChipsRow"></div>
+          </div>
+
+          <div class="mp-tbl-card">
+            <table class="mp-tbl">
+              <colgroup>
+                <col style="width:10%;">
+                <col style="width:38%;">
+                <col style="width:14%;">
+                <col style="width:16%;">
+                <col style="width:22%;">
+              </colgroup>
               <thead>
                 <tr>
-                  <th style="width:36px;">నెం</th>
-                  <th>వివరము</th>
-                  <th style="width:58px;">Qty</th>
-                  <th style="width:70px;">రేటు</th>
-                  <th style="width:82px;">మొత్తం</th>
+                  <th style="text-align:center;">No</th>
+                  <th class="th-left" style="text-align:left;padding-left:8px;">Products</th>
+                  <th style="text-align:center;">Qty</th>
+                  <th style="text-align:right;padding-right:6px;">Rate</th>
+                  <th class="th-right" style="text-align:right;padding-right:8px;">Total</th>
                 </tr>
               </thead>
               <tbody id="purItemsContainer"></tbody>
               <tfoot>
                 <tr>
-                  <td colspan="4" class="pg-foot-lbl">Total</td>
-                  <td class="pg-foot-val" id="pgPurTotalVal">&#8377;0</td>
+                  <td style="text-align:center;color:#1d448f;">#</td>
+                  <td style="text-align:left;padding-left:6px;">
+                    <button type="button" class="mp-add-row-pill" id="addPurRowBtn" style="padding:3px 10px;font-size:0.7rem;min-height:26px;">+ Row</button>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="mp-qty-pill" id="mpTotalQtyPill" style="min-width:26px;height:21px;padding:0 6px;font-size:0.72rem;">0</span>
+                  </td>
+                  <td style="text-align:right;padding-right:6px;white-space:nowrap;">Total</td>
+                  <td style="text-align:right;padding-right:8px;color:#0f172a;white-space:nowrap;" id="pgPurTotalVal">&#8377;0</td>
                 </tr>
                 <tr>
-                  <td colspan="4" class="pg-foot-lbl">Advance</td>
-                  <td class="pg-foot-val" id="pgPurAdvVal">&#8377;0</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td style="text-align:right;padding-right:6px;white-space:nowrap;">Advance</td>
+                  <td style="text-align:right;padding-right:8px;color:#0f172a;white-space:nowrap;" id="pgPurAdvVal">&#8377;0</td>
                 </tr>
-                <tr class="pg-bal-row" id="pgPurBalRow">
-                  <td colspan="4" class="pg-foot-lbl">Balance</td>
-                  <td class="pg-foot-val" id="pgPurBalVal">&#8377;0</td>
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td style="text-align:right;padding-right:6px;white-space:nowrap;">Balance</td>
+                  <td style="text-align:right;padding-right:8px;color:#be123c;white-space:nowrap;" id="pgPurFootBalVal">&#8377;0</td>
                 </tr>
               </tfoot>
             </table>
           </div>
 
-          <div class="paper-pad-bar">
-            <button type="button" class="btn-add-item-row" id="addPurRowBtn">+ Add Row</button>
-            <span style="font-size:0.72rem;font-weight:800;color:#475569;" id="purTotalFormula">1 row &bull; Total: &#8377;0</span>
-          </div>
-        </div>
-
-        <div style="padding:4px 2px 2px;">
-          <label style="display:block;font-size:0.72rem;font-weight:800;color:var(--muted);margin-bottom:4px;">Advance / Payment Mode</label>
-          <div class="pay-mode-row" id="purPayModeRow">
-            <button type="button" class="pay-pill active-cash" data-paymode="cash">Cash Payment</button>
-            <button type="button" class="pay-pill" data-paymode="upi">UPI Payment</button>
-            <button type="button" class="pay-pill" data-paymode="split">Split (Cash + UPI)</button>
-            <button type="button" class="pay-pill" data-paymode="credit">Credit / Unpaid</button>
-          </div>
-
-          <div class="pay-inputs-grid" id="purPayInputsGrid">
-            <div class="field" id="purCashField">
-              <label for="inputPurCash">Cash Paid (&#8377;) <button type="button" class="full-pay-btn" id="purCashFullBtn">Full</button></label>
-              <div class="input-wrap">
-                <span class="input-prefix">&#8377;</span>
-                <input type="number" id="inputPurCash" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
-              </div>
+          <div class="mp-extras-grid">
+            <div class="mp-extra-card old-bal">
+              <div class="mp-extra-lbl"><span>Old Balance</span><small>పాత బాకీ (Optional)</small></div>
+              <div class="mp-extra-inp-wrap"><span>&#8377;</span><input type="number" id="inputOldBalance" inputmode="decimal" min="0" step="any" placeholder="0"></div>
             </div>
-            <div class="field" id="purUpiField" style="display:none;">
-              <label for="inputPurUpi">UPI Paid (&#8377;) <button type="button" class="full-pay-btn" id="purUpiFullBtn">Full</button></label>
-              <div class="input-wrap">
-                <span class="input-prefix">&#8377;</span>
-                <input type="number" id="inputPurUpi" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
-              </div>
+            <div class="mp-extra-card auto-chg">
+              <div class="mp-extra-lbl"><span>Auto Charges</span><small>Optional</small></div>
+              <div class="mp-extra-inp-wrap"><span>&#8377;</span><input type="number" id="inputAutoCharges" inputmode="decimal" min="0" step="any" placeholder="0"></div>
             </div>
           </div>
-        </div>
 
-        <div class="pur-total-preview">
-          <span id="purPreviewWordsText">Zero Rupees Only</span>
-          <strong id="purTotalPreviewVal">Bal: &#8377;0</strong>
-        </div>
+          <div class="mp-pay-bar">
+            <div class="pay-mode-row" id="purPayModeRow">
+              <button type="button" class="pay-pill active-cash" data-paymode="cash">Cash</button>
+              <button type="button" class="pay-pill" data-paymode="upi">UPI</button>
+              <button type="button" class="pay-pill" data-paymode="split">Split</button>
+              <button type="button" class="pay-pill" data-paymode="credit">Credit</button>
+            </div>
+            <input type="text" id="inputPurRemarks" class="mp-remarks-in" placeholder="Remarks / Note (optional)">
+          </div>
 
-        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
-          <button type="button" class="btn btn-add-purchase btn-add-entry" id="addPurBtn" style="width:100%;">
+          <div id="purSplitDetailRow" style="display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:12px;background:#f5f3ff;border:1px solid #ddd6fe;">
+            <div class="mp-field">
+              <label for="inputPurSplitCash" class="mp-lbl-green">Cash Paid (&#8377;)</label>
+              <input type="number" id="inputPurSplitCash" class="mp-input b-green" inputmode="decimal" min="0" step="any" placeholder="0">
+            </div>
+            <div class="mp-field">
+              <label for="inputPurSplitUpi" class="mp-lbl-blue">UPI Paid (&#8377;)</label>
+              <input type="number" id="inputPurSplitUpi" class="mp-input b-blue" inputmode="decimal" min="0" step="any" placeholder="0">
+            </div>
+          </div>
+
+          <div class="mp-summary-cards">
+            <div class="mp-scard grand">
+              <div class="mp-scard-lbl">Grand Total</div>
+              <div class="mp-scard-val" id="mpGrandTotalCardVal">&#8377;0</div>
+            </div>
+            <div class="mp-scard paid">
+              <div class="mp-scard-lbl">
+                <span>Advance / Paid</span>
+                <button type="button" class="mp-mini-full" id="purCashFullBtn">Full</button>
+              </div>
+              <div class="mp-paid-box" id="purCashField">
+                <span>&#8377;</span>
+                <input type="number" id="inputPurCash" inputmode="decimal" min="0" step="any" placeholder="0">
+              </div>
+              <div class="mp-paid-box" id="purUpiField" style="display:none;">
+                <span>&#8377;</span>
+                <input type="number" id="inputPurUpi" inputmode="decimal" min="0" step="any" placeholder="0">
+                <button type="button" class="mp-mini-full" id="purUpiFullBtn" style="margin-left:2px;">Full</button>
+              </div>
+            </div>
+            <div class="mp-scard bal" id="pgPurBalRow">
+              <div class="mp-scard-lbl">Net Balance</div>
+              <div class="mp-scard-val" id="pgPurBalVal">&#8377;0</div>
+            </div>
+          </div>
+
+          <div style="display:none;">
+            <span id="purTotalFormula"></span>
+            <span id="purTotalPreviewVal"></span>
+          </div>
+          <div class="entry-live-avg" style="margin-top:0;">
+            <span id="purPreviewWordsText">Zero Rupees Only</span>
+          </div>
+
+          <button type="button" class="btn btn-add-purchase btn-add-entry" id="addPurBtn" style="width:100%;min-height:46px;font-size:0.95rem;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             <span id="addPurBtnText">Save Purchase</span>
           </button>
@@ -1969,25 +2433,34 @@
             <table class="paper-grid">
               <thead>
                 <tr>
-                  <th style="width:36px;">నెం</th>
-                  <th>వివరము</th>
-                  <th style="width:58px;">Qty</th>
-                  <th style="width:70px;">రేటు</th>
-                  <th style="width:82px;">మొత్తం</th>
+                  <th style="width:32px;">No</th>
+                  <th>Products</th>
+                  <th style="width:48px;">Qty</th>
+                  <th style="width:58px;">Rate</th>
+                  <th style="width:76px;">Total</th>
                 </tr>
               </thead>
               <tbody id="openItemsContainer"></tbody>
               <tfoot>
                 <tr>
-                  <td colspan="4" class="pg-foot-lbl">Total</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="pg-foot-lbl">Total</td>
                   <td class="pg-foot-val" id="pgOpenTotalVal">&#8377;0</td>
                 </tr>
                 <tr>
-                  <td colspan="4" class="pg-foot-lbl">Total Items</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="pg-foot-lbl">Items</td>
                   <td class="pg-foot-val" id="pgOpenItemsVal">0</td>
                 </tr>
                 <tr class="pg-bal-row settled" id="pgOpenBalRow">
-                  <td colspan="4" class="pg-foot-lbl">Balance</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="pg-foot-lbl">Balance</td>
                   <td class="pg-foot-val" id="pgOpenBalVal">0 items</td>
                 </tr>
               </tfoot>
@@ -2165,6 +2638,22 @@
 <!-- Toast -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="modal-backdrop" id="qcModal">
+  <div class="modal-box" style="max-width:360px;">
+    <h3 style="margin:0 0 4px;">Customize Quick Add Items</h3>
+    <p style="margin:0 0 8px;font-size:0.76rem;color:var(--muted);">Tap a chip in the Purchase form to quickly add that item &amp; rate.</p>
+    <div style="display:grid;grid-template-columns:1.3fr 0.8fr auto;gap:6px;margin-bottom:6px;">
+      <input type="text" id="qcNewName" class="input-control" placeholder="e.g. T 2.25" style="height:36px;">
+      <input type="number" id="qcNewRate" class="input-control" inputmode="decimal" min="0" step="any" placeholder="Rate &#8377;" style="height:36px;">
+      <button type="button" class="btn btn-add-sale" id="qcAddBtn" style="min-height:36px;padding:0 12px;font-size:0.78rem;">Add</button>
+    </div>
+    <div class="qc-modal-list" id="qcModalList"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-clear" id="qcCloseBtn">Done</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -2239,6 +2728,38 @@
   var elAddPurBtnText = document.getElementById("addPurBtnText");
   var elPurItemsContainer = document.getElementById("purItemsContainer");
   var elAddPurRowBtn = document.getElementById("addPurRowBtn");
+  var elInputPartyCell2 = document.getElementById("inputPartyCell2");
+  var elInputOldBalance = document.getElementById("inputOldBalance");
+  var elInputAutoCharges = document.getElementById("inputAutoCharges");
+  var elInputPurRemarks = document.getElementById("inputPurRemarks");
+  var elPurSplitDetailRow = document.getElementById("purSplitDetailRow");
+  var elInputPurSplitCash = document.getElementById("inputPurSplitCash");
+  var elInputPurSplitUpi = document.getElementById("inputPurSplitUpi");
+  var elMpTotalQtyPill = document.getElementById("mpTotalQtyPill");
+  var elMpGrandTotalCardVal = document.getElementById("mpGrandTotalCardVal");
+  var elQuickAddChipsRow = document.getElementById("quickAddChipsRow");
+  var elQuickAddCustBtn = document.getElementById("quickAddCustBtn");
+  var elQcModal = document.getElementById("qcModal");
+  var elQcNewName = document.getElementById("qcNewName");
+  var elQcNewRate = document.getElementById("qcNewRate");
+  var elQcAddBtn = document.getElementById("qcAddBtn");
+  var elQcModalList = document.getElementById("qcModalList");
+  var elQcCloseBtn = document.getElementById("qcCloseBtn");
+  var QUICK_ITEMS_KEY = "avg_purchase_quick_items_v1";
+  var quickItems = [
+    { name: "T 2.25", rate: 700 },
+    { name: "T 750", rate: 770 },
+    { name: "T 250", rate: 470 },
+    { name: "Sprite 2.25", rate: 700 },
+    { name: "Water 1L", rate: 120 }
+  ];
+  try {
+    var qRaw = localStorage.getItem(QUICK_ITEMS_KEY);
+    if (qRaw) {
+      var qParsed = JSON.parse(qRaw);
+      if (Array.isArray(qParsed)) quickItems = qParsed;
+    }
+  } catch (e) {}
   var elP2ModeOpen = document.getElementById("p2ModeOpen");
   var elP2OpenAmt = document.getElementById("p2OpenAmt");
   var elP2OpenSub = document.getElementById("p2OpenSub");
@@ -2280,7 +2801,6 @@
   var elInputPurUpi = document.getElementById("inputPurUpi");
   var elPurCashField = document.getElementById("purCashField");
   var elPurUpiField = document.getElementById("purUpiField");
-  var elPurPayInputsGrid = document.getElementById("purPayInputsGrid");
   var elPurPayModeRow = document.getElementById("purPayModeRow");
   var elPurBillTableWrap = document.getElementById("purBillTableWrap");
   var elPartyLedgerSection = document.getElementById("partyLedgerSection");
@@ -2600,30 +3120,27 @@
   }
 
   function setPurPayMode(mode) {
-    purPayMode = mode || "cash";
+    purPayMode = (mode === "upi" || mode === "split" || mode === "credit") ? mode : "cash";
     var pills = elPurPayModeRow.querySelectorAll(".pay-pill");
     for (var i = 0; i < pills.length; i++) {
       var m = pills[i].getAttribute("data-paymode");
       pills[i].className = "pay-pill" + (m === purPayMode ? " active-" + m : "");
     }
-    if (purPayMode === "cash") {
-      elPurPayInputsGrid.style.display = "grid";
-      elPurCashField.style.display = "block";
-      elPurUpiField.style.display = "none";
-      elInputPurUpi.value = "";
-    } else if (purPayMode === "upi") {
-      elPurPayInputsGrid.style.display = "grid";
+    elPurSplitDetailRow.style.display = purPayMode === "split" ? "grid" : "none";
+    if (purPayMode === "upi") {
       elPurCashField.style.display = "none";
-      elPurUpiField.style.display = "block";
+      elPurUpiField.style.display = "flex";
       elInputPurCash.value = "";
-    } else if (purPayMode === "split") {
-      elPurPayInputsGrid.style.display = "grid";
-      elPurCashField.style.display = "block";
-      elPurUpiField.style.display = "block";
     } else {
-      elPurPayInputsGrid.style.display = "none";
+      elPurCashField.style.display = "flex";
+      elPurUpiField.style.display = "none";
+      if (purPayMode === "cash") elInputPurUpi.value = "";
+    }
+    if (purPayMode === "credit") {
       elInputPurCash.value = "";
       elInputPurUpi.value = "";
+      elInputPurSplitCash.value = "";
+      elInputPurSplitUpi.value = "";
     }
     renderPreview();
   }
@@ -3013,14 +3530,23 @@
 
   function createBillRow(container, prod, qty, rate, isOpening) {
     var tr = document.createElement("tr");
-    tr.className = isOpening ? "open-item-row" : "pur-item-row";
+    tr.className = isOpening ? "open-item-row" : "mp-item-row";
     var idxNum = container.querySelectorAll("tr").length + 1;
-    tr.innerHTML =
-      '<td class="pg-no"><div class="pg-no-wrap"><span class="pg-row-num">' + idxNum + '</span><button type="button" class="pg-del-btn" title="Remove row" aria-label="Remove row">&times;</button></div></td>' +
-      '<td><input type="text" class="paper-cell-input pi-prod" placeholder="Product name"></td>' +
-      '<td><input type="number" class="paper-cell-input center pi-qty" inputmode="decimal" min="0" step="any" placeholder="0"></td>' +
-      '<td><input type="number" class="paper-cell-input num pi-rate" inputmode="decimal" min="0" step="any" placeholder="0"></td>' +
-      '<td class="paper-cell-total pi-total-box">0</td>';
+    if (isOpening) {
+      tr.innerHTML =
+        '<td class="pg-no"><div class="pg-no-wrap"><span class="pg-row-num">' + idxNum + '</span><button type="button" class="pg-del-btn" title="Remove row" aria-label="Remove row">&times;</button></div></td>' +
+        '<td><input type="text" class="paper-cell-input pi-prod" placeholder="" aria-label="Product name"></td>' +
+        '<td><input type="number" class="paper-cell-input center pi-qty" inputmode="decimal" min="0" step="any" placeholder="" aria-label="Qty"></td>' +
+        '<td><input type="number" class="paper-cell-input num pi-rate" inputmode="decimal" min="0" step="any" placeholder="" aria-label="Rate"></td>' +
+        '<td class="paper-cell-total pi-total-box"></td>';
+    } else {
+      tr.innerHTML =
+        '<td class="mp-no"><span class="pg-row-num">' + idxNum + '</span></td>' +
+        '<td><input type="text" class="mp-cell-in pi-prod" placeholder="Item name" aria-label="Product name"></td>' +
+        '<td><input type="number" class="mp-cell-in center pi-qty" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Qty"></td>' +
+        '<td><input type="number" class="mp-cell-in num pi-rate" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Rate"></td>' +
+        '<td><div class="mp-amt-wrap"><span class="mp-amt-txt empty pi-total-box">&mdash;</span><button type="button" class="mp-row-del pg-del-btn" title="Remove row" aria-label="Remove row">&times;</button></div></td>';
+    }
     if (prod) tr.querySelector(".pi-prod").value = prod;
     if (qty !== undefined && qty !== null && qty !== "") tr.querySelector(".pi-qty").value = qty;
     if (rate !== undefined && rate !== null && rate !== "") tr.querySelector(".pi-rate").value = rate;
@@ -3054,7 +3580,7 @@
         createBillRow(elPurItemsContainer, rowsData[i].name || "", rowsData[i].qty || "", rowsData[i].rate || "", false);
       }
     } else {
-      for (var k = 0; k < 3; k++) createBillRow(elPurItemsContainer, "", "", "", false);
+      for (var k = 0; k < 6; k++) createBillRow(elPurItemsContainer, "", "", "", false);
     }
     updatePurRowDelButtons();
   }
@@ -3244,26 +3770,52 @@
     elPreviewWordsText.textContent = numberToIndianWords(amt);
 
     var pRows = getPurFormRowsData();
-    var pTotal = 0;
+    var pSub = 0;
     var pItemsSum = 0;
     for (var ri = 0; ri < pRows.length; ri++) {
       var pr = pRows[ri];
-      pTotal += pr.amount;
+      pSub += pr.amount;
       pItemsSum += pr.qty;
       var box = pr.el.querySelector(".pi-total-box");
-      if (box) box.textContent = formatINR(pr.amount, pr.amount % 1 === 0 ? 0 : 2);
+      if (box) {
+        if (pr.amount > 0) {
+          box.textContent = formatINR(pr.amount, pr.amount % 1 === 0 ? 0 : 2);
+          box.classList.remove("empty");
+        } else {
+          box.innerHTML = "&mdash;";
+          box.classList.add("empty");
+        }
+      }
     }
-    var pCash = (purPayMode === "cash" || purPayMode === "split") ? parseNum(elInputPurCash.value) : 0;
-    var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
+    var pOldBal = parseNum(elInputOldBalance.value);
+    var pAutoChg = parseNum(elInputAutoCharges.value);
+    var pGrand = pSub + pOldBal + pAutoChg;
+    var pCash = 0, pUpi = 0;
+    if (purPayMode === "cash") {
+      pCash = parseNum(elInputPurCash.value);
+    } else if (purPayMode === "upi") {
+      pUpi = parseNum(elInputPurUpi.value);
+    } else if (purPayMode === "split") {
+      pCash = parseNum(elInputPurSplitCash.value);
+      pUpi = parseNum(elInputPurSplitUpi.value);
+      if (document.activeElement !== elInputPurCash) {
+        elInputPurCash.value = (pCash + pUpi) > 0 ? Number((pCash + pUpi).toFixed(2)) : "";
+      }
+    }
     var pPaid = pCash + pUpi;
-    var pBal = pTotal - pPaid;
-    elPgPurTotalVal.textContent = formatINR(pTotal, pTotal % 1 === 0 ? 0 : 2);
+    var pBal = pGrand - pPaid;
+    elMpTotalQtyPill.textContent = formatQty(pItemsSum);
+    elPgPurTotalVal.textContent = formatINR(pSub, pSub % 1 === 0 ? 0 : 2);
+    elMpGrandTotalCardVal.textContent = formatINR(pGrand, pGrand % 1 === 0 ? 0 : 2);
     elPgPurAdvVal.textContent = formatINR(pPaid, pPaid % 1 === 0 ? 0 : 2);
     elPgPurBalVal.textContent = formatINR(pBal, pBal % 1 === 0 ? 0 : 2);
-    elPgPurBalRow.className = "pg-bal-row" + (pBal <= 0.009 ? " settled" : "");
-    elPurTotalFormula.textContent = formatQty(pItemsSum) + " items • Advance: " + formatINR(pPaid, 0) + (purPayMode === "split" ? " (C:" + formatINR(pCash, 0) + "+U:" + formatINR(pUpi, 0) + ")" : "");
-    elPurTotalPreviewVal.textContent = "Bal: " + formatINR(pBal, pBal % 1 === 0 ? 0 : 2);
-    elPurPreviewWordsText.textContent = numberToIndianWords(pTotal);
+    var elFootBal = document.getElementById("pgPurFootBalVal");
+    if (elFootBal) {
+      elFootBal.textContent = formatINR(pBal, pBal % 1 === 0 ? 0 : 2);
+      elFootBal.style.color = pBal <= 0.009 ? "#047857" : "#be123c";
+    }
+    elPgPurBalRow.className = "mp-scard bal" + (pBal <= 0.009 ? " settled" : "");
+    elPurPreviewWordsText.textContent = "Grand Total: " + numberToIndianWords(pGrand);
 
     var oRows = getOpenFormRowsData();
     var oTotal = 0;
@@ -3273,7 +3825,7 @@
       oTotal += orw.amount;
       oItemsSum += orw.qty;
       var oBox = orw.el.querySelector(".pi-total-box");
-      if (oBox) oBox.textContent = formatINR(orw.amount, orw.amount % 1 === 0 ? 0 : 2);
+      if (oBox) oBox.textContent = orw.amount > 0 ? formatINR(orw.amount, orw.amount % 1 === 0 ? 0 : 2) : "";
     }
     var daySt = computeDayStats(selectedDate);
     var previewCloseBal = oItemsSum + daySt.purItems - daySt.saleItems;
@@ -3392,11 +3944,11 @@
       elPartyLedgerSection.style.display = "block";
       var totCash = 0, totUpi = 0;
       var tHtml = '<table class="bill-table"><thead><tr>';
-      tHtml += '<th style="width:36px;">నెం</th>';
-      tHtml += '<th>వివరము (Party / Product)</th>';
-      tHtml += '<th style="width:62px;">Items</th>';
-      tHtml += '<th style="width:76px;">రేటు</th>';
-      tHtml += '<th style="width:90px;">మొత్తం</th>';
+      tHtml += '<th style="width:36px;">No</th>';
+      tHtml += '<th>Products</th>';
+      tHtml += '<th style="width:62px;">Qty</th>';
+      tHtml += '<th style="width:76px;">Rate</th>';
+      tHtml += '<th style="width:90px;">Total</th>';
       tHtml += '<th style="width:72px;">Edit</th>';
       tHtml += '</tr></thead><tbody>';
       for (var bi = 0; bi < list.length; bi++) {
@@ -3687,8 +4239,8 @@
       }
       var billTotal = 0;
       for (var vi = 0; vi < validRows.length; vi++) billTotal += validRows[vi].amount;
-      var pCash = (purPayMode === "cash" || purPayMode === "split") ? parseNum(elInputPurCash.value) : 0;
-      var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
+      var pCash = purPayMode === "cash" ? parseNum(elInputPurCash.value) : (purPayMode === "split" ? parseNum(elInputPurSplitCash.value) : 0);
+      var pUpi = purPayMode === "upi" ? parseNum(elInputPurUpi.value) : (purPayMode === "split" ? parseNum(elInputPurSplitUpi.value) : 0);
 
       if (editingIndex >= 0 && day.purchases[editingIndex]) {
         var er = validRows[0];
@@ -3742,6 +4294,12 @@
       resetPurItemRows();
       elInputPurCash.value = "";
       elInputPurUpi.value = "";
+      elInputPurSplitCash.value = "";
+      elInputPurSplitUpi.value = "";
+      elInputPartyCell2.value = "";
+      elInputOldBalance.value = "";
+      elInputAutoCharges.value = "";
+      elInputPurRemarks.value = "";
       setPurPayMode("cash");
       saveStore();
       syncPartySuggestions();
@@ -4187,13 +4745,13 @@
   });
 
   document.getElementById("purCashFullBtn").addEventListener("click", function () {
-    var tot = getPurFormGrandTotal();
+    var tot = getPurFormGrandTotal() + parseNum(elInputOldBalance.value) + parseNum(elInputAutoCharges.value);
     elInputPurCash.value = tot > 0 ? Number(tot.toFixed(2)) : "";
     renderPreview();
   });
 
   document.getElementById("purUpiFullBtn").addEventListener("click", function () {
-    var tot = getPurFormGrandTotal();
+    var tot = getPurFormGrandTotal() + parseNum(elInputOldBalance.value) + parseNum(elInputAutoCharges.value);
     elInputPurUpi.value = tot > 0 ? Number(tot.toFixed(2)) : "";
     renderPreview();
   });
@@ -4392,12 +4950,110 @@
   elReportMonthInput.value = getTodayISO().slice(0, 7);
   syncPartySuggestions();
   renderPreview();
+  function saveQuickItems() {
+    try { localStorage.setItem(QUICK_ITEMS_KEY, JSON.stringify(quickItems)); } catch (e) {}
+  }
+
+  function renderQuickChips() {
+    if (!elQuickAddChipsRow) return;
+    var html = "";
+    for (var i = 0; i < quickItems.length; i++) {
+      var q = quickItems[i];
+      html += '<button type="button" class="mp-chip c' + (i % 5) + '" data-qidx="' + i + '">' + escapeHTML(q.name) + ' &bull; ' + formatINR(q.rate, 0) + '</button>';
+    }
+    elQuickAddChipsRow.innerHTML = html || '<span style="font-size:0.74rem;color:#64748b;font-weight:700;">Tap Customize to add quick items</span>';
+  }
+
+  function renderQuickModalList() {
+    if (!elQcModalList) return;
+    var html = "";
+    for (var i = 0; i < quickItems.length; i++) {
+      var q = quickItems[i];
+      html += '<div class="qc-item"><span>' + escapeHTML(q.name) + ' &bull; ' + formatINR(q.rate, 0) + '</span>' +
+              '<button type="button" class="mini-btn mini-del" data-qdel="' + i + '" style="padding:3px 8px;">Remove</button></div>';
+    }
+    elQcModalList.innerHTML = html || '<div class="empty-state" style="padding:10px;">No quick items yet.</div>';
+  }
+
+  if (elQuickAddChipsRow) {
+    elQuickAddChipsRow.addEventListener("click", function (ev) {
+      var chip = ev.target.closest("button[data-qidx]");
+      if (!chip) return;
+      if (getDay(selectedDate).closed) { showToast("Reopen day first to add items"); return; }
+      var qi = parseInt(chip.getAttribute("data-qidx"), 10);
+      var item = quickItems[qi];
+      if (!item) return;
+      var rows = elPurItemsContainer.querySelectorAll("tr");
+      var targetRow = null;
+      for (var i = 0; i < rows.length; i++) {
+        var nm = (rows[i].querySelector(".pi-prod").value || "").trim();
+        var qt = parseNum(rows[i].querySelector(".pi-qty").value);
+        var rt = parseNum(rows[i].querySelector(".pi-rate").value);
+        if (!nm && qt <= 0 && rt <= 0) { targetRow = rows[i]; break; }
+      }
+      if (!targetRow) targetRow = createBillRow(elPurItemsContainer, "", "", "", false);
+      targetRow.querySelector(".pi-prod").value = item.name;
+      targetRow.querySelector(".pi-qty").value = 1;
+      targetRow.querySelector(".pi-rate").value = item.rate;
+      renumberBillRows(elPurItemsContainer, false);
+      renderPreview();
+      var qInput = targetRow.querySelector(".pi-qty");
+      if (qInput) { qInput.focus(); qInput.select(); }
+    });
+  }
+
+  if (elQuickAddCustBtn && elQcModal) {
+    elQuickAddCustBtn.addEventListener("click", function () {
+      renderQuickModalList();
+      elQcModal.classList.add("open");
+    });
+  }
+  if (elQcCloseBtn && elQcModal) {
+    elQcCloseBtn.addEventListener("click", function () { elQcModal.classList.remove("open"); });
+  }
+  if (elQcModal) {
+    elQcModal.addEventListener("click", function (ev) { if (ev.target === elQcModal) elQcModal.classList.remove("open"); });
+  }
+  if (elQcAddBtn) {
+    elQcAddBtn.addEventListener("click", function () {
+      var n = (elQcNewName.value || "").trim();
+      var r = parseNum(elQcNewRate.value);
+      if (!n || r <= 0) { showToast("Enter item name and rate"); return; }
+      quickItems.push({ name: n, rate: r });
+      saveQuickItems();
+      renderQuickChips();
+      renderQuickModalList();
+      elQcNewName.value = "";
+      elQcNewRate.value = "";
+    });
+  }
+  if (elQcModalList) {
+    elQcModalList.addEventListener("click", function (ev) {
+      var del = ev.target.closest("button[data-qdel]");
+      if (!del) return;
+      var idx = parseInt(del.getAttribute("data-qdel"), 10);
+      if (!isNaN(idx)) {
+        quickItems.splice(idx, 1);
+        saveQuickItems();
+        renderQuickChips();
+        renderQuickModalList();
+      }
+    });
+  }
+
+  [elInputOldBalance, elInputAutoCharges, elInputPurSplitCash, elInputPurSplitUpi].forEach(function (el) {
+    if (el) el.addEventListener("input", renderPreview);
+  });
+
+  renderQuickChips();
   resetPurItemRows();
-    refreshAll();
+  resetOpenItemRows();
+  refreshAll();
   if (autoClosedCount > 0) {
     showToast(autoClosedCount + " past " + (autoClosedCount === 1 ? "day" : "days") + " auto-closed");
   }
 })();
 </script>
+
 </body>
 </html>
