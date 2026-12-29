@@ -590,6 +590,270 @@
     .pur-form .btn-add-entry { grid-column: 1 / -1; }
   }
 
+  /* Authentic Telugu Ruled Paper Bill-Book Pad (matches image_d491d5.jpg) */
+  .paper-pad {
+    background: linear-gradient(180deg, #fefdfb 0%, #f9f7f2 100%);
+    border: 2px solid #1e3a8a;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.12);
+    padding: 12px 10px 10px;
+    margin-bottom: 10px;
+    color: #1e3a8a;
+  }
+
+  .paper-pad-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .paper-pad-jai {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #1e3a8a;
+    letter-spacing: 0.02em;
+  }
+
+  .paper-pad-date {
+    position: absolute;
+    right: 0;
+    top: 2px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    border-bottom: 1.5px dotted #1e3a8a;
+    padding: 0 4px 1px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .paper-pad-top {
+      justify-content: space-between;
+    }
+    .paper-pad-date {
+      position: static;
+    }
+  }
+
+  .paper-line-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 7px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+
+  .paper-line-row label {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .paper-dot-input {
+    flex: 1 1 0;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px dotted #1e3a8a;
+    background: transparent;
+    padding: 2px 4px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0f172a;
+    border-radius: 0;
+  }
+
+  .paper-dot-input:focus {
+    outline: none;
+    border-bottom: 2px solid #0284c7;
+    background: rgba(219, 234, 254, 0.3);
+  }
+
+  .paper-dot-input:disabled {
+    opacity: 0.6;
+  }
+
+  .paper-grid-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+
+  .paper-grid {
+    width: 100%;
+    min-width: 310px;
+    border-collapse: collapse;
+    border: 2px solid #1e3a8a;
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .paper-grid th {
+    border: 1.5px solid #1e3a8a;
+    padding: 6px 4px;
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #1e3a8a;
+    background: rgba(239, 246, 255, 0.65);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .paper-grid td {
+    border: 1.5px solid #1e3a8a;
+    padding: 0;
+    height: 36px;
+    vertical-align: middle;
+  }
+
+  .paper-grid td.pg-no {
+    width: 34px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    position: relative;
+  }
+
+  .pg-no-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    height: 100%;
+  }
+
+  .pg-del-btn {
+    border: none;
+    background: transparent;
+    color: #e11d48;
+    font-size: 0.9rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+
+  .pg-del-btn:disabled {
+    display: none;
+  }
+
+  .paper-cell-input {
+    width: 100%;
+    height: 34px;
+    border: none;
+    background: transparent;
+    padding: 2px 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f172a;
+    box-sizing: border-box;
+  }
+
+  .paper-cell-input:focus {
+    outline: none;
+    background: rgba(219, 234, 254, 0.45);
+  }
+
+  .paper-cell-input.num {
+    text-align: right;
+    padding-right: 5px;
+  }
+
+  .paper-cell-input.center {
+    text-align: center;
+    padding: 2px 3px;
+  }
+
+  .paper-cell-total {
+    text-align: right;
+    padding: 0 6px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  .paper-grid tfoot td {
+    height: 33px;
+    padding: 0 7px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #1e3a8a;
+  }
+
+  .paper-grid tfoot td.pg-foot-lbl {
+    text-align: right;
+    background: rgba(239, 246, 255, 0.55);
+  }
+
+  .paper-grid tfoot td.pg-foot-val {
+    text-align: right;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  .paper-grid tfoot tr.pg-bal-row td.pg-foot-val {
+    color: #be123c;
+  }
+
+  .paper-grid tfoot tr.pg-bal-row.settled td.pg-foot-val {
+    color: #047857;
+  }
+
+  .paper-pad-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .entry-top-strip {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  @media (max-width: 520px) {
+    .entry-top-strip {
+      gap: 6px !important;
+    }
+    .entry-top-strip .mini-stat {
+      padding: 8px 6px !important;
+    }
+    .entry-top-strip .ms-title {
+      font-size: 0.66rem !important;
+    }
+    .entry-top-strip .ms-val {
+      font-size: 0.9rem !important;
+    }
+    .entry-top-strip .ms-sub {
+      font-size: 0.62rem !important;
+    }
+  }
+
+  .mini-stat-open {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fcd34d;
+    color: #92400e;
+  }
+
+  .mini-stat-open.active {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    border-color: #b45309;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(180, 83, 9, 0.28);
+  }
+
+  .mini-stat-open.active .ms-title,
+  .mini-stat-open.active .ms-val,
+  .mini-stat-open.active .ms-sub {
+    color: #ffffff;
+  }
+
   /* Multi-item Purchase Rows */
   .pur-items-wrap {
     display: flex;
@@ -1350,28 +1614,6 @@
         <span class="badge badge-green" id="marginStatusBadge">Auto-saved</span>
       </div>
 
-      <div class="stock-bar" aria-label="Opening stock and balance">
-        <div class="stock-cell">
-          <div class="stock-cell-label">
-            <label for="inputOpeningStock">Opening Stock</label>
-            <span class="stock-tag" id="openingStockTag">Auto</span>
-          </div>
-          <input type="number" id="inputOpeningStock" class="stock-open-input" inputmode="decimal" min="0" step="any" placeholder="0">
-        </div>
-        <div class="stock-cell">
-          <div class="stock-cell-label">+ Purchased</div>
-          <div class="stock-cell-val" id="stockPurVal">0</div>
-        </div>
-        <div class="stock-cell">
-          <div class="stock-cell-label">&minus; Sold</div>
-          <div class="stock-cell-val" id="stockSaleVal">0</div>
-        </div>
-        <div class="stock-cell stock-bal" id="stockBalCell">
-          <div class="stock-cell-label">Balance Stock</div>
-          <div class="stock-cell-val" id="stockBalVal">0</div>
-        </div>
-      </div>
-
       <div class="kpi-grid">
         <div class="kpi kpi-margin">
           <div class="kpi-label">Avg Margin / Item</div>
@@ -1384,7 +1626,7 @@
           <div class="kpi-sub">Sale &minus; Purchase</div>
         </div>
         <div class="kpi kpi-stock">
-          <div class="kpi-label">Stock Balance</div>
+          <div class="kpi-label">Item Balance</div>
           <div class="kpi-val" id="itemBalance">0</div>
           <div class="kpi-sub" id="itemBalanceSub">Purchased &minus; Sold</div>
         </div>
@@ -1561,6 +1803,11 @@
           <div class="ms-val" id="p2PurAmt">&#8377;0.00</div>
           <div class="ms-sub" id="p2PurSub">0 items &bull; Avg &#8377;0.00</div>
         </div>
+        <div class="mini-stat mini-stat-open" id="p2ModeOpen" role="button" tabindex="0">
+          <div class="ms-title">Opening Stock</div>
+          <div class="ms-val" id="p2OpenAmt">0</div>
+          <div class="ms-sub" id="p2OpenSub">Auto carry-fwd</div>
+        </div>
       </div>
     </div>
 
@@ -1606,75 +1853,165 @@
         </div>
       </div>
 
-      <!-- Purchase Entry Form: Classic Telugu Bill-Book Style -->
+      <!-- Purchase Entry Form: Authentic Ruled Telugu Bill-Book Pad -->
       <div id="purFormWrap" style="display:none;">
-        <div class="bill-pad">
-          <div class="bill-pad-head">
-            <span>జై శ్రీరామ్</span>
-            <span id="billPadDateLabel">Date: --</span>
+        <div class="paper-pad">
+          <div class="paper-pad-top">
+            <span class="paper-pad-jai">జై శ్రీరామ్</span>
+            <span class="paper-pad-date" id="billPadDateLabel">Date: --</span>
           </div>
-          <div class="bill-pad-body">
-            <div class="bill-party-grid">
-              <div class="field">
-                <label for="inputPartyName">పేరు (Party Name)</label>
-                <input type="text" id="inputPartyName" class="input-control" list="partySuggestions" placeholder="Party name">
-                <datalist id="partySuggestions"></datalist>
-              </div>
-              <div class="field">
-                <label for="inputPartyCell">సెల్ (Cell) <span class="opt-tag">(Optional)</span></label>
-                <input type="tel" id="inputPartyCell" class="input-control" inputmode="tel" placeholder="Phone">
-              </div>
-              <div class="field field-addr">
-                <label for="inputPartyAddr">అడ్రస్ (Address) <span class="opt-tag">(Optional)</span></label>
-                <input type="text" id="inputPartyAddr" class="input-control" placeholder="Address">
+          <div class="paper-line-row">
+            <label for="inputPartyName">పేరు</label>
+            <input type="text" id="inputPartyName" class="paper-dot-input" list="partySuggestions" placeholder="Party name">
+            <datalist id="partySuggestions"></datalist>
+            <label for="inputPartyCell">సెల్</label>
+            <input type="tel" id="inputPartyCell" class="paper-dot-input" inputmode="tel" placeholder="Phone" style="max-width:130px;">
+          </div>
+          <div class="paper-line-row">
+            <label for="inputPartyAddr">అడ్రస్</label>
+            <input type="text" id="inputPartyAddr" class="paper-dot-input" placeholder="Address (optional)">
+          </div>
+
+          <div class="paper-grid-wrap">
+            <table class="paper-grid">
+              <thead>
+                <tr>
+                  <th style="width:36px;">నెం</th>
+                  <th>వివరము</th>
+                  <th style="width:58px;">Qty</th>
+                  <th style="width:70px;">రేటు</th>
+                  <th style="width:82px;">మొత్తం</th>
+                </tr>
+              </thead>
+              <tbody id="purItemsContainer"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" class="pg-foot-lbl">Total</td>
+                  <td class="pg-foot-val" id="pgPurTotalVal">&#8377;0</td>
+                </tr>
+                <tr>
+                  <td colspan="4" class="pg-foot-lbl">Advance</td>
+                  <td class="pg-foot-val" id="pgPurAdvVal">&#8377;0</td>
+                </tr>
+                <tr class="pg-bal-row" id="pgPurBalRow">
+                  <td colspan="4" class="pg-foot-lbl">Balance</td>
+                  <td class="pg-foot-val" id="pgPurBalVal">&#8377;0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="paper-pad-bar">
+            <button type="button" class="btn-add-item-row" id="addPurRowBtn">+ Add Row</button>
+            <span style="font-size:0.72rem;font-weight:800;color:#475569;" id="purTotalFormula">1 row &bull; Total: &#8377;0</span>
+          </div>
+        </div>
+
+        <div style="padding:4px 2px 2px;">
+          <label style="display:block;font-size:0.72rem;font-weight:800;color:var(--muted);margin-bottom:4px;">Advance / Payment Mode</label>
+          <div class="pay-mode-row" id="purPayModeRow">
+            <button type="button" class="pay-pill active-cash" data-paymode="cash">Cash Payment</button>
+            <button type="button" class="pay-pill" data-paymode="upi">UPI Payment</button>
+            <button type="button" class="pay-pill" data-paymode="split">Split (Cash + UPI)</button>
+            <button type="button" class="pay-pill" data-paymode="credit">Credit / Unpaid</button>
+          </div>
+
+          <div class="pay-inputs-grid" id="purPayInputsGrid">
+            <div class="field" id="purCashField">
+              <label for="inputPurCash">Cash Paid (&#8377;) <button type="button" class="full-pay-btn" id="purCashFullBtn">Full</button></label>
+              <div class="input-wrap">
+                <span class="input-prefix">&#8377;</span>
+                <input type="number" id="inputPurCash" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
               </div>
             </div>
-
-            <div class="pur-items-wrap" id="purItemsContainer"></div>
-            <div class="pur-item-actions">
-              <button type="button" class="btn-add-item-row" id="addPurRowBtn">+ Add Item Row</button>
-              <button type="button" class="btn btn-add-purchase btn-add-entry" id="addPurBtn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span id="addPurBtnText">Save Purchase</span>
-              </button>
-            </div>
-
-            <div style="border-top:1px dashed #cbd5e1;padding-top:8px;">
-              <label style="display:block;font-size:0.72rem;font-weight:800;color:var(--muted);margin-bottom:4px;">Payment / Advance Mode</label>
-              <div class="pay-mode-row" id="purPayModeRow">
-                <button type="button" class="pay-pill active-cash" data-paymode="cash">Cash Payment</button>
-                <button type="button" class="pay-pill" data-paymode="upi">UPI Payment</button>
-                <button type="button" class="pay-pill" data-paymode="split">Split (Cash + UPI)</button>
-                <button type="button" class="pay-pill" data-paymode="credit">Credit / Unpaid</button>
-              </div>
-
-              <div class="pay-inputs-grid" id="purPayInputsGrid">
-                <div class="field" id="purCashField">
-                  <label for="inputPurCash">Cash Paid (&#8377;) <button type="button" class="full-pay-btn" id="purCashFullBtn">Full</button></label>
-                  <div class="input-wrap">
-                    <span class="input-prefix">&#8377;</span>
-                    <input type="number" id="inputPurCash" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
-                  </div>
-                </div>
-                <div class="field" id="purUpiField" style="display:none;">
-                  <label for="inputPurUpi">UPI Paid (&#8377;) <button type="button" class="full-pay-btn" id="purUpiFullBtn">Full</button></label>
-                  <div class="input-wrap">
-                    <span class="input-prefix">&#8377;</span>
-                    <input type="number" id="inputPurUpi" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
-                  </div>
-                </div>
+            <div class="field" id="purUpiField" style="display:none;">
+              <label for="inputPurUpi">UPI Paid (&#8377;) <button type="button" class="full-pay-btn" id="purUpiFullBtn">Full</button></label>
+              <div class="input-wrap">
+                <span class="input-prefix">&#8377;</span>
+                <input type="number" id="inputPurUpi" class="input-control has-prefix" inputmode="decimal" min="0" step="any" placeholder="0">
               </div>
             </div>
           </div>
         </div>
 
         <div class="pur-total-preview">
-          <span id="purTotalFormula">Total: &#8377;0.00 &bull; Advance: &#8377;0.00</span>
-          <strong id="purTotalPreviewVal">Bal: &#8377;0.00</strong>
-        </div>
-        <div class="entry-live-avg">
           <span id="purPreviewWordsText">Zero Rupees Only</span>
-        </div>      </div>
+          <strong id="purTotalPreviewVal">Bal: &#8377;0</strong>
+        </div>
+
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-add-purchase btn-add-entry" id="addPurBtn" style="width:100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span id="addPurBtnText">Save Purchase</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Opening Stock Form: Same Authentic Ruled Telugu Bill-Book Pad -->
+      <div id="openFormWrap" style="display:none;">
+        <div class="paper-pad">
+          <div class="paper-pad-top">
+            <span class="paper-pad-jai">జై శ్రీరామ్ &bull; Opening Stock</span>
+            <span class="paper-pad-date" id="openPadDateLabel">Date: --</span>
+          </div>
+          <div class="paper-line-row">
+            <label for="inputOpenName">పేరు</label>
+            <input type="text" id="inputOpenName" class="paper-dot-input" placeholder="Godown / Shop name">
+            <label for="inputOpenCell">సెల్</label>
+            <input type="tel" id="inputOpenCell" class="paper-dot-input" inputmode="tel" placeholder="Phone" style="max-width:130px;">
+          </div>
+          <div class="paper-line-row">
+            <label for="inputOpenAddr">అడ్రస్</label>
+            <input type="text" id="inputOpenAddr" class="paper-dot-input" placeholder="Note / location (optional)">
+          </div>
+
+          <div class="paper-grid-wrap">
+            <table class="paper-grid">
+              <thead>
+                <tr>
+                  <th style="width:36px;">నెం</th>
+                  <th>వివరము</th>
+                  <th style="width:58px;">Qty</th>
+                  <th style="width:70px;">రేటు</th>
+                  <th style="width:82px;">మొత్తం</th>
+                </tr>
+              </thead>
+              <tbody id="openItemsContainer"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" class="pg-foot-lbl">Total</td>
+                  <td class="pg-foot-val" id="pgOpenTotalVal">&#8377;0</td>
+                </tr>
+                <tr>
+                  <td colspan="4" class="pg-foot-lbl">Total Items</td>
+                  <td class="pg-foot-val" id="pgOpenItemsVal">0</td>
+                </tr>
+                <tr class="pg-bal-row settled" id="pgOpenBalRow">
+                  <td colspan="4" class="pg-foot-lbl">Balance</td>
+                  <td class="pg-foot-val" id="pgOpenBalVal">0 items</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="paper-pad-bar">
+            <button type="button" class="btn-add-item-row" id="addOpenRowBtn">+ Add Row</button>
+            <button type="button" class="mini-btn mini-reopen" id="resetOpenAutoBtn" style="font-size:0.7rem;">Reset to Auto</button>
+          </div>
+        </div>
+
+        <div class="entry-live-avg">
+          <span id="openPreviewInfo">Opening Stock: 0 items (Auto carry-fwd)</span>
+          <span id="openPreviewWords">Zero Rupees Only</span>
+        </div>
+
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-add-entry" id="addOpenBtn" style="width:100%;background:linear-gradient(135deg,#d97706 0%,#b45309 100%);color:#fff;box-shadow:0 5px 14px rgba(180,83,9,0.28);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span id="addOpenBtnText">Save Opening Stock</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Running Editable List -->
@@ -1902,12 +2239,29 @@
   var elAddPurBtnText = document.getElementById("addPurBtnText");
   var elPurItemsContainer = document.getElementById("purItemsContainer");
   var elAddPurRowBtn = document.getElementById("addPurRowBtn");
-  var elInputOpeningStock = document.getElementById("inputOpeningStock");
-  var elOpeningStockTag = document.getElementById("openingStockTag");
-  var elStockPurVal = document.getElementById("stockPurVal");
-  var elStockSaleVal = document.getElementById("stockSaleVal");
-  var elStockBalCell = document.getElementById("stockBalCell");
-  var elStockBalVal = document.getElementById("stockBalVal");
+  var elP2ModeOpen = document.getElementById("p2ModeOpen");
+  var elP2OpenAmt = document.getElementById("p2OpenAmt");
+  var elP2OpenSub = document.getElementById("p2OpenSub");
+  var elOpenFormWrap = document.getElementById("openFormWrap");
+  var elOpenPadDateLabel = document.getElementById("openPadDateLabel");
+  var elInputOpenName = document.getElementById("inputOpenName");
+  var elInputOpenCell = document.getElementById("inputOpenCell");
+  var elInputOpenAddr = document.getElementById("inputOpenAddr");
+  var elOpenItemsContainer = document.getElementById("openItemsContainer");
+  var elAddOpenRowBtn = document.getElementById("addOpenRowBtn");
+  var elResetOpenAutoBtn = document.getElementById("resetOpenAutoBtn");
+  var elAddOpenBtn = document.getElementById("addOpenBtn");
+  var elAddOpenBtnText = document.getElementById("addOpenBtnText");
+  var elPgPurTotalVal = document.getElementById("pgPurTotalVal");
+  var elPgPurAdvVal = document.getElementById("pgPurAdvVal");
+  var elPgPurBalVal = document.getElementById("pgPurBalVal");
+  var elPgPurBalRow = document.getElementById("pgPurBalRow");
+  var elPgOpenTotalVal = document.getElementById("pgOpenTotalVal");
+  var elPgOpenItemsVal = document.getElementById("pgOpenItemsVal");
+  var elPgOpenBalVal = document.getElementById("pgOpenBalVal");
+  var elPgOpenBalRow = document.getElementById("pgOpenBalRow");
+  var elOpenPreviewInfo = document.getElementById("openPreviewInfo");
+  var elOpenPreviewWords = document.getElementById("openPreviewWords");
   var elP2OpenStockVal = document.getElementById("p2OpenStockVal");
   var elP2PurStockVal = document.getElementById("p2PurStockVal");
   var elP2SaleStockVal = document.getElementById("p2SaleStockVal");
@@ -2172,7 +2526,7 @@
   }
 
   function makeEmptyDay() {
-    return { sales: [], purchases: [], note: "", openingStock: null, closed: false, autoClosed: false, closedAt: null };
+    return { sales: [], purchases: [], openingItems: [], note: "", openingStock: null, closed: false, autoClosed: false, closedAt: null };
   }
 
   function loadAndMigrateStore() {
@@ -2521,7 +2875,8 @@
   }
 
   function hasExplicitOpening(d) {
-    return !!(d && d.openingStock !== null && d.openingStock !== undefined && d.openingStock !== "");
+    return !!(d && ((Array.isArray(d.openingItems) && d.openingItems.length > 0) ||
+           (d.openingStock !== null && d.openingStock !== undefined && d.openingStock !== "")));
   }
 
   function hasDayData(d) {
@@ -2537,6 +2892,7 @@
     if (!d) return makeEmptyDay();
     if (!Array.isArray(d.sales)) d.sales = [];
     if (!Array.isArray(d.purchases)) d.purchases = [];
+    if (!Array.isArray(d.openingItems)) d.openingItems = [];
     return d;
   }
 
@@ -2595,7 +2951,7 @@
       var ks = sumEntries(kd.sales);
       var kp = sumEntries(kd.purchases);
       var isManual = hasExplicitOpening(kd);
-      var openVal = isManual ? parseNum(kd.openingStock) : runningClosing;
+      var openVal = (Array.isArray(kd.openingItems) && kd.openingItems.length > 0) ? sumEntries(kd.openingItems).qty : (isManual ? parseNum(kd.openingStock) : runningClosing);
       var closeVal = openVal + kp.qty - ks.qty;
       runningClosing = closeVal;
       if (k === dateStr) {
@@ -2655,74 +3011,81 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function createPurItemRow(prod, qty, rate) {
-    var row = document.createElement("div");
-    row.className = "pur-item-row";
-    row.innerHTML =
-      '<div class="field pi-prod-field">' +
-        '<label>వివరము (Product)</label>' +
-        '<input type="text" class="input-control pi-prod" placeholder="e.g., Water 1L / Thums Up">' +
-      '</div>' +
-      '<div class="field">' +
-        '<label>Items</label>' +
-        '<input type="number" class="input-control pi-qty" inputmode="decimal" min="0" step="any" placeholder="0">' +
-      '</div>' +
-      '<div class="field">' +
-        '<label>రేటు (&#8377;)</label>' +
-        '<div class="input-wrap">' +
-          '<span class="input-prefix">&#8377;</span>' +
-          '<input type="number" class="input-control has-prefix pi-rate" inputmode="decimal" min="0" step="any" placeholder="0">' +
-        '</div>' +
-      '</div>' +
-      '<div class="field pi-total-wrap">' +
-        '<label>Total</label>' +
-        '<div class="pi-total-box">&#8377;0</div>' +
-      '</div>' +
-      '<div class="pi-del-wrap">' +
-        '<button type="button" class="pi-del-btn" title="Remove row" aria-label="Remove item row">&times;</button>' +
-      '</div>';
-    if (prod) row.querySelector(".pi-prod").value = prod;
-    if (qty !== undefined && qty !== null && qty !== "") row.querySelector(".pi-qty").value = qty;
-    if (rate !== undefined && rate !== null && rate !== "") row.querySelector(".pi-rate").value = rate;
-    elPurItemsContainer.appendChild(row);
-    updatePurRowDelButtons();
-    return row;
+  function createBillRow(container, prod, qty, rate, isOpening) {
+    var tr = document.createElement("tr");
+    tr.className = isOpening ? "open-item-row" : "pur-item-row";
+    var idxNum = container.querySelectorAll("tr").length + 1;
+    tr.innerHTML =
+      '<td class="pg-no"><div class="pg-no-wrap"><span class="pg-row-num">' + idxNum + '</span><button type="button" class="pg-del-btn" title="Remove row" aria-label="Remove row">&times;</button></div></td>' +
+      '<td><input type="text" class="paper-cell-input pi-prod" placeholder="Product name"></td>' +
+      '<td><input type="number" class="paper-cell-input center pi-qty" inputmode="decimal" min="0" step="any" placeholder="0"></td>' +
+      '<td><input type="number" class="paper-cell-input num pi-rate" inputmode="decimal" min="0" step="any" placeholder="0"></td>' +
+      '<td class="paper-cell-total pi-total-box">0</td>';
+    if (prod) tr.querySelector(".pi-prod").value = prod;
+    if (qty !== undefined && qty !== null && qty !== "") tr.querySelector(".pi-qty").value = qty;
+    if (rate !== undefined && rate !== null && rate !== "") tr.querySelector(".pi-rate").value = rate;
+    container.appendChild(tr);
+    renumberBillRows(container, isOpening);
+    return tr;
+  }
+
+  function renumberBillRows(container, isOpening) {
+    var rows = container.querySelectorAll("tr");
+    var isClosed = !!getDay(selectedDate).closed;
+    for (var i = 0; i < rows.length; i++) {
+      var numEl = rows[i].querySelector(".pg-row-num");
+      if (numEl) numEl.textContent = String(i + 1);
+      var btn = rows[i].querySelector(".pg-del-btn");
+      if (btn) btn.disabled = rows.length <= 1 || isClosed || (editingIndex >= 0 && ((isOpening && activeMode === "opening") || (!isOpening && activeMode === "purchase")));
+    }
   }
 
   function updatePurRowDelButtons() {
-    var rows = elPurItemsContainer.querySelectorAll(".pur-item-row");
-    for (var i = 0; i < rows.length; i++) {
-      var btn = rows[i].querySelector(".pi-del-btn");
-      if (btn) btn.disabled = rows.length <= 1 || editingIndex >= 0 || !!getDay(selectedDate).closed;
-    }
+    renumberBillRows(elPurItemsContainer, false);
+    renumberBillRows(elOpenItemsContainer, true);
     elAddPurRowBtn.style.display = (editingIndex >= 0 && activeMode === "purchase") ? "none" : "inline-flex";
+    elAddOpenRowBtn.style.display = (editingIndex >= 0 && activeMode === "opening") ? "none" : "inline-flex";
   }
 
   function resetPurItemRows(rowsData) {
     elPurItemsContainer.innerHTML = "";
     if (Array.isArray(rowsData) && rowsData.length > 0) {
       for (var i = 0; i < rowsData.length; i++) {
-        createPurItemRow(rowsData[i].name || "", rowsData[i].qty || "", rowsData[i].rate || "");
+        createBillRow(elPurItemsContainer, rowsData[i].name || "", rowsData[i].qty || "", rowsData[i].rate || "", false);
       }
     } else {
-      createPurItemRow("", "", "");
+      for (var k = 0; k < 3; k++) createBillRow(elPurItemsContainer, "", "", "", false);
     }
     updatePurRowDelButtons();
   }
 
-  function getPurFormRowsData() {
-    var rows = elPurItemsContainer.querySelectorAll(".pur-item-row");
+  function resetOpenItemRows(rowsData) {
+    elOpenItemsContainer.innerHTML = "";
+    if (Array.isArray(rowsData) && rowsData.length > 0) {
+      for (var i = 0; i < rowsData.length; i++) {
+        createBillRow(elOpenItemsContainer, rowsData[i].name || "", rowsData[i].qty || "", rowsData[i].rate || "", true);
+      }
+    } else {
+      for (var k = 0; k < 3; k++) createBillRow(elOpenItemsContainer, "", "", "", true);
+    }
+    updatePurRowDelButtons();
+  }
+
+  function getContainerRowsData(container) {
+    var rows = container.querySelectorAll("tr");
     var list = [];
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       var prod = (r.querySelector(".pi-prod").value || "").trim();
       var qty = parseNum(r.querySelector(".pi-qty").value);
       var rate = parseNum(r.querySelector(".pi-rate").value);
-      var lineTotal = qty * rate;
-      list.push({ name: prod, qty: qty, rate: rate, amount: lineTotal, el: r });
+      list.push({ name: prod, qty: qty, rate: rate, amount: qty * rate, el: r });
     }
     return list;
   }
+
+  function getPurFormRowsData() { return getContainerRowsData(elPurItemsContainer); }
+  function getOpenFormRowsData() { return getContainerRowsData(elOpenItemsContainer); }
 
   function getPurFormGrandTotal() {
     var rows = getPurFormRowsData();
@@ -2742,6 +3105,10 @@
     elInputPartyAddr.value = "";
     elInputPurCash.value = "";
     elInputPurUpi.value = "";
+    elInputOpenName.value = "";
+    elInputOpenCell.value = "";
+    elInputOpenAddr.value = "";
+    resetOpenItemRows();
     setPurPayMode("cash");
     updateFormModeUI();
     renderPreview();
@@ -2750,17 +3117,21 @@
 
   function updateFormModeUI() {
     var isSale = activeMode === "sale";
+    var isPur = activeMode === "purchase";
+    var isOpen = activeMode === "opening";
     var isEdit = editingIndex >= 0;
     var day = getDay(selectedDate);
     var isClosed = !!day.closed;
 
     elP2ModeSale.classList.toggle("active", isSale);
-    elP2ModePur.classList.toggle("active", !isSale);
+    elP2ModePur.classList.toggle("active", isPur);
+    elP2ModeOpen.classList.toggle("active", isOpen);
 
     elSaleFormWrap.style.display = isSale ? "block" : "none";
-    elPurFormWrap.style.display = isSale ? "none" : "block";
+    elPurFormWrap.style.display = isPur ? "block" : "none";
+    elOpenFormWrap.style.display = isOpen ? "block" : "none";
 
-    elEntryCard.className = "glass entry-card " + (isSale ? "mode-sale" : "mode-purchase") + (isEdit ? " is-editing" : "");
+    elEntryCard.className = "glass entry-card " + (isSale ? "mode-sale" : (isPur ? "mode-purchase" : "mode-opening")) + (isEdit ? " is-editing" : "");
     elEditBanner.classList.toggle("show", isEdit && !isClosed);
 
     elInputItemName.disabled = isClosed;
@@ -2770,11 +3141,8 @@
 
     elInputPartyName.disabled = isClosed;
     var piInputs = elPurItemsContainer.querySelectorAll("input");
-    for (var piIdx = 0; piIdx < piInputs.length; piIdx++) {
-      piInputs[piIdx].disabled = isClosed;
-    }
+    for (var piIdx = 0; piIdx < piInputs.length; piIdx++) piInputs[piIdx].disabled = isClosed;
     elAddPurRowBtn.disabled = isClosed;
-    updatePurRowDelButtons();
     elInputPartyCell.disabled = isClosed;
     elInputPartyAddr.disabled = isClosed;
     elInputPurCash.disabled = isClosed;
@@ -2782,33 +3150,51 @@
     elAddPurBtn.disabled = isClosed;
     elBillPadDateLabel.textContent = "Date: " + formatDisplayDate(selectedDate);
 
+    elInputOpenName.disabled = isClosed;
+    elInputOpenCell.disabled = isClosed;
+    elInputOpenAddr.disabled = isClosed;
+    var oiInputs = elOpenItemsContainer.querySelectorAll("input");
+    for (var oiIdx = 0; oiIdx < oiInputs.length; oiIdx++) oiInputs[oiIdx].disabled = isClosed;
+    elAddOpenRowBtn.disabled = isClosed;
+    elResetOpenAutoBtn.disabled = isClosed;
+    elAddOpenBtn.disabled = isClosed;
+    elOpenPadDateLabel.textContent = "Date: " + formatDisplayDate(selectedDate);
+
+    updatePurRowDelButtons();
+
     if (isEdit && !isClosed) {
-      elEntryHeading.textContent = isSale ? "Edit Sales Entry" : "Edit Purchase Entry";
+      elEntryHeading.textContent = isSale ? "Edit Sales Entry" : (isPur ? "Edit Purchase Entry" : "Edit Opening Stock");
       elEntryModeBadge.textContent = "Editing";
       elEntryModeBadge.className = "badge badge-gold";
-      elEditBannerText.textContent = "Editing " + (isSale ? "Sale #" : "Purchase #") + (editingIndex + 1);
+      elEditBannerText.textContent = "Editing " + (isSale ? "Sale #" : (isPur ? "Purchase #" : "Opening #")) + (editingIndex + 1);
       elAddEntryBtn.className = "btn btn-save-edit btn-add-entry";
       elAddEntryBtnText.textContent = "Save Changes";
       elAddPurBtn.className = "btn btn-save-edit btn-add-entry";
       elAddPurBtnText.textContent = "Save Changes";
+      elAddOpenBtnText.textContent = "Save Changes";
     } else {
-      elEntryHeading.textContent = isSale ? "Add Sales Entry" : "Add Purchase Entry";
-      elEntryModeBadge.textContent = isClosed ? "Locked" : (isSale ? "Sales" : "Purchase");
-      elEntryModeBadge.className = "badge " + (isClosed ? "badge-gold" : (isSale ? "badge-ocean" : "badge-coral"));
-      elAddEntryBtn.className = "btn btn-add-entry btn-add-sale";
+      elEntryHeading.textContent = isSale ? "Add Sales Entry" : (isPur ? "Purchase Bill Book" : "Opening Stock Bill Book");
+      elEntryModeBadge.textContent = isSale ? "Sales" : (isPur ? "Purchase" : "Opening Stock");
+      elEntryModeBadge.className = isSale ? "badge badge-ocean" : (isPur ? "badge badge-coral" : "badge badge-gold");
+      elAddEntryBtn.className = "btn btn-add-sale btn-add-entry";
       elAddEntryBtnText.textContent = "Add Sale";
-      elAddPurBtn.className = "btn btn-add-entry btn-add-purchase";
+      elAddPurBtn.className = "btn btn-add-purchase btn-add-entry";
       elAddPurBtnText.textContent = "Save Purchase";
+      elAddOpenBtnText.textContent = "Save Opening Stock";
     }
   }
 
   function setMode(mode, focusInput) {
-    var nextMode = mode === "purchase" ? "purchase" : "sale";
+    var nextMode = (mode === "purchase" || mode === "opening") ? mode : "sale";
     if (nextMode !== activeMode && editingIndex >= 0) cancelEdit();
     activeMode = nextMode;
     updateFormModeUI();
     renderEntryList();
-    if (focusInput && !getDay(selectedDate).closed) { if (activeMode === "sale") elInputAmount.focus(); else elInputPartyName.focus(); }
+    if (focusInput && !getDay(selectedDate).closed) {
+      if (activeMode === "sale") elInputAmount.focus();
+      else if (activeMode === "purchase") elInputPartyName.focus();
+      else elInputOpenName.focus();
+    }
   }
 
   function startEdit(mode, idx) {
@@ -2816,9 +3202,9 @@
       showToast("Reopen day first to edit entries");
       return;
     }
-    activeMode = mode === "purchase" ? "purchase" : "sale";
+    activeMode = (mode === "purchase" || mode === "opening") ? mode : "sale";
     var day = getDay(selectedDate);
-    var list = activeMode === "sale" ? day.sales : day.purchases;
+    var list = activeMode === "sale" ? day.sales : (activeMode === "purchase" ? day.purchases : day.openingItems);
     if (!list[idx]) return;
     editingIndex = idx;
     var item = list[idx];
@@ -2826,6 +3212,12 @@
       elInputItemName.value = item.name || "";
       elInputAmount.value = item.amount || "";
       elInputQty.value = item.qty || "";
+    } else if (activeMode === "opening") {
+      var oRateVal = (typeof item.rate === "number" && item.rate >= 0) ? item.rate : (item.qty > 0 ? item.amount / item.qty : 0);
+      elInputOpenName.value = item.party || "";
+      elInputOpenCell.value = item.cell || "";
+      elInputOpenAddr.value = item.addr || "";
+      resetOpenItemRows([{ name: item.name || "", qty: item.qty || "", rate: oRateVal ? Number(oRateVal.toFixed(2)) : "" }]);
     } else {
       var rateVal = (typeof item.rate === "number" && item.rate >= 0) ? item.rate : (item.qty > 0 ? item.amount / item.qty : 0);
       elInputPartyName.value = item.party || "";
@@ -2865,26 +3257,89 @@
     var pUpi = (purPayMode === "upi" || purPayMode === "split") ? parseNum(elInputPurUpi.value) : 0;
     var pPaid = pCash + pUpi;
     var pBal = pTotal - pPaid;
-    elPurTotalFormula.textContent = pRows.length + (pRows.length === 1 ? " item row" : " item rows") + " (" + formatQty(pItemsSum) + " qty) • Total: " + formatINR(pTotal, pTotal % 1 === 0 ? 0 : 2) + " • Advance: " + formatINR(pPaid, pPaid % 1 === 0 ? 0 : 2) + (purPayMode === "split" ? " (C:" + formatINR(pCash, 0) + " + U:" + formatINR(pUpi, 0) + ")" : "");
+    elPgPurTotalVal.textContent = formatINR(pTotal, pTotal % 1 === 0 ? 0 : 2);
+    elPgPurAdvVal.textContent = formatINR(pPaid, pPaid % 1 === 0 ? 0 : 2);
+    elPgPurBalVal.textContent = formatINR(pBal, pBal % 1 === 0 ? 0 : 2);
+    elPgPurBalRow.className = "pg-bal-row" + (pBal <= 0.009 ? " settled" : "");
+    elPurTotalFormula.textContent = formatQty(pItemsSum) + " items • Advance: " + formatINR(pPaid, 0) + (purPayMode === "split" ? " (C:" + formatINR(pCash, 0) + "+U:" + formatINR(pUpi, 0) + ")" : "");
     elPurTotalPreviewVal.textContent = "Bal: " + formatINR(pBal, pBal % 1 === 0 ? 0 : 2);
     elPurPreviewWordsText.textContent = numberToIndianWords(pTotal);
+
+    var oRows = getOpenFormRowsData();
+    var oTotal = 0;
+    var oItemsSum = 0;
+    for (var oi = 0; oi < oRows.length; oi++) {
+      var orw = oRows[oi];
+      oTotal += orw.amount;
+      oItemsSum += orw.qty;
+      var oBox = orw.el.querySelector(".pi-total-box");
+      if (oBox) oBox.textContent = formatINR(orw.amount, orw.amount % 1 === 0 ? 0 : 2);
+    }
+    var daySt = computeDayStats(selectedDate);
+    var previewCloseBal = oItemsSum + daySt.purItems - daySt.saleItems;
+    elPgOpenTotalVal.textContent = formatINR(oTotal, oTotal % 1 === 0 ? 0 : 2);
+    elPgOpenItemsVal.textContent = formatQty(oItemsSum);
+    elPgOpenBalVal.textContent = formatQty(oItemsSum > 0 ? previewCloseBal : daySt.closingStock) + " items";
+    elPgOpenBalRow.className = "pg-bal-row" + ((oItemsSum > 0 ? previewCloseBal : daySt.closingStock) < 0 ? "" : " settled");
+    elOpenPreviewInfo.textContent = oItemsSum > 0
+      ? ("Opening: " + formatQty(oItemsSum) + " items • +Pur " + formatQty(daySt.purItems) + " − Sold " + formatQty(daySt.saleItems) + " = Bal " + formatQty(previewCloseBal))
+      : ("Current Opening: " + formatQty(daySt.openingStock) + " (" + (daySt.openingIsAuto ? "Auto carry-fwd" : "Manual") + ")");
+    elOpenPreviewWords.textContent = numberToIndianWords(oTotal);
   }
 
   function renderEntryList() {
     var isSale = activeMode === "sale";
+    var isOpen = activeMode === "opening";
     var day = getDay(selectedDate);
     var isClosed = !!day.closed;
-    var list = isSale ? day.sales : day.purchases;
-    elEntriesListTitle.textContent = formatShortDate(selectedDate) + " \u2022 " + (isSale ? "Sales (" : "Purchase (") + list.length + ")";
+    var list = isSale ? day.sales : (isOpen ? day.openingItems : day.purchases);
+    elEntriesListTitle.textContent = formatShortDate(selectedDate) + " \u2022 " + (isSale ? "Sales (" : (isOpen ? "Opening Stock (" : "Purchase (")) + list.length + ")";
     elClearModeEntriesBtn.style.display = (list.length > 0 && !isClosed) ? "inline-block" : "none";
 
     if (list.length === 0) {
       elTodayEntryList.style.display = "block";
-      elTodayEntryList.innerHTML = '<div class="empty-state">No ' + (isSale ? "sales" : "purchase") + ' entries for ' + escapeHTML(formatShortDate(selectedDate)) + '.</div>';
+      elTodayEntryList.innerHTML = '<div class="empty-state">No ' + (isSale ? "sales" : (isOpen ? "opening stock" : "purchase")) + ' entries for ' + escapeHTML(formatShortDate(selectedDate)) + '.</div>';
       elPurBillTableWrap.style.display = "none";
       elPurGrandTotalBar.style.display = "none";
-      elPartyLedgerSection.style.display = isSale ? "none" : "block";
-      if (!isSale) renderPartyLedger();
+      elPartyLedgerSection.style.display = (isSale || isOpen) ? "none" : "block";
+      if (!isSale && !isOpen) renderPartyLedger();
+      return;
+    }
+
+    if (isOpen) {
+      elTodayEntryList.style.display = "none";
+      elPurBillTableWrap.style.display = "block";
+      elPartyLedgerSection.style.display = "none";
+      var oSumAmt = 0, oSumQty = 0;
+      var oHtml = '<table class="bill-table"><thead><tr>';
+      oHtml += '<th style="width:36px;">నెం</th><th>వివరము</th><th style="width:62px;">Qty</th><th style="width:76px;">రేటు</th><th style="width:90px;">మొత్తం</th><th style="width:72px;">Edit</th>';
+      oHtml += '</tr></thead><tbody>';
+      for (var oIdx = 0; oIdx < list.length; oIdx++) {
+        var oit = list[oIdx];
+        var oRate = (typeof oit.rate === "number" && oit.rate >= 0) ? oit.rate : (oit.qty > 0 ? oit.amount / oit.qty : 0);
+        oSumAmt += parseNum(oit.amount);
+        oSumQty += parseNum(oit.qty);
+        var oCls = (editingIndex === oIdx && !isClosed) ? ' class="editing-row"' : '';
+        oHtml += '<tr' + oCls + '>';
+        oHtml += '<td class="bt-center">' + (oIdx + 1) + '</td>';
+        oHtml += '<td>' + (oit.party ? '<span class="party-chip">' + escapeHTML(oit.party) + '</span>' : '') + escapeHTML(oit.name || ("Item #" + (oIdx + 1))) + '</td>';
+        oHtml += '<td class="bt-center">' + formatQty(oit.qty) + '</td>';
+        oHtml += '<td class="bt-num">' + formatINR(oRate, oRate % 1 === 0 ? 0 : 2) + '</td>';
+        oHtml += '<td class="bt-num">' + formatINR(oit.amount, oit.amount % 1 === 0 ? 0 : 2) + '</td>';
+        oHtml += '<td class="bt-center"><div class="row-actions" style="justify-content:center;">';
+        oHtml += '<button type="button" class="icon-btn row-edit" style="width:26px;height:26px;" data-act="edit" data-mode="opening" data-idx="' + oIdx + '" ' + (isClosed ? "disabled" : "") + ' title="Edit">&#9998;</button>';
+        oHtml += '<button type="button" class="icon-btn row-del" style="width:26px;height:26px;" data-act="del" data-mode="opening" data-idx="' + oIdx + '" ' + (isClosed ? "disabled" : "") + ' title="Delete">&times;</button>';
+        oHtml += '</div></td></tr>';
+      }
+      var stO = computeDayStats(selectedDate);
+      oHtml += '</tbody><tfoot>';
+      oHtml += '<tr class="bill-foot-row"><td colspan="4" class="bt-num">Total</td><td class="bt-num">' + formatINR(oSumAmt, oSumAmt % 1 === 0 ? 0 : 2) + '</td><td></td></tr>';
+      oHtml += '<tr class="bill-foot-row bill-foot-bal settled"><td colspan="4" class="bt-num">Balance Stock (Open + Pur − Sold)</td><td class="bt-num">' + formatQty(stO.closingStock) + ' items</td><td></td></tr>';
+      oHtml += '</tfoot></table>';
+      elPurBillTableWrap.innerHTML = oHtml;
+      elPurGrandTotalBar.style.display = "flex";
+      elPurGrandTotalVal.textContent = formatQty(oSumQty) + " items";
+      elPurGrandTotalSub.textContent = "Value: " + formatINR(oSumAmt, 0) + " • Closing Balance: " + formatQty(stO.closingStock) + " items";
       return;
     }
 
@@ -3083,16 +3538,8 @@
       elSummaryWords.textContent = "Purchase Excess: " + numberToIndianWords(Math.abs(t.netDiff));
     }
 
-    elOpeningStockTag.textContent = t.openingIsAuto ? "Auto" : "Manual";
-    elOpeningStockTag.className = "stock-tag" + (t.openingIsAuto ? "" : " manual");
-    if (document.activeElement !== elInputOpeningStock) {
-      elInputOpeningStock.value = t.openingStock > 0 || !t.openingIsAuto ? String(Number(t.openingStock.toFixed(2))) : "";
-    }
-    elInputOpeningStock.disabled = !!t.closed;
-    elStockPurVal.textContent = formatQty(t.purItems);
-    elStockSaleVal.textContent = formatQty(t.saleItems);
-    elStockBalVal.textContent = formatQty(t.closingStock);
-    elStockBalCell.className = "stock-cell stock-bal" + (t.closingStock < 0 ? " neg" : "");
+    elP2OpenAmt.textContent = formatQty(t.openingStock);
+    elP2OpenSub.textContent = t.openingIsAuto ? "Auto carry-fwd" : (getDay(selectedDate).openingItems.length + " rows saved");
 
     elP2OpenStockVal.textContent = formatQty(t.openingStock);
     elP2PurStockVal.textContent = formatQty(t.purItems);
@@ -3100,8 +3547,9 @@
     elP2BalStockVal.textContent = formatQty(t.closingStock);
     elP2BalStockWrap.className = t.closingStock < 0 ? "neg" : "pos";
 
-    elItemBalance.textContent = formatQty(t.closingStock);
-    elItemBalanceSub.textContent = "Open " + formatQty(t.openingStock) + " + Pur " + formatQty(t.purItems) + " \u2212 Sold " + formatQty(t.saleItems);
+    var netDayItems = t.purItems - t.saleItems;
+    elItemBalance.textContent = (netDayItems > 0 ? "+" : "") + formatQty(netDayItems);
+    elItemBalanceSub.textContent = netDayItems > 0 ? "Items remaining" : (netDayItems < 0 ? "Sold > Purchased" : "Purchased \u2212 Sold");
     elTotalTurnover.textContent = formatINR(t.turnover, t.turnover % 1 === 0 ? 0 : 2);
     elTotalItemsCount.textContent = formatQty(t.totalItems) + " total items";
 
@@ -3156,6 +3604,64 @@
       renderPreview();
       refreshAll();
       elInputItemName.focus();
+    } else if (activeMode === "opening") {
+      var oName = (elInputOpenName.value || "").trim();
+      var oCell = (elInputOpenCell.value || "").trim();
+      var oAddr = (elInputOpenAddr.value || "").trim();
+      var oAll = getOpenFormRowsData();
+      var oValid = [];
+      for (var oi = 0; oi < oAll.length; oi++) {
+        var rw = oAll[oi];
+        if (!rw.name && rw.qty <= 0 && rw.rate <= 0) continue;
+        if (rw.qty <= 0) {
+          showToast("Row " + (oi + 1) + ": enter items qty");
+          var fq = rw.el.querySelector(".pi-qty");
+          if (fq) fq.focus();
+          return;
+        }
+        oValid.push(rw);
+      }
+      if (oValid.length === 0) {
+        showToast("Enter at least one opening stock row");
+        var f0 = elOpenItemsContainer.querySelector(".pi-qty");
+        if (f0) f0.focus();
+        return;
+      }
+      if (editingIndex >= 0 && day.openingItems[editingIndex]) {
+        var oe = oValid[0];
+        day.openingItems[editingIndex].party = oName;
+        day.openingItems[editingIndex].cell = oCell;
+        day.openingItems[editingIndex].addr = oAddr;
+        day.openingItems[editingIndex].name = oe.name;
+        day.openingItems[editingIndex].qty = oe.qty;
+        day.openingItems[editingIndex].rate = oe.rate;
+        day.openingItems[editingIndex].amount = oe.amount;
+        editingIndex = -1;
+        showToast("Opening stock row updated");
+      } else {
+        for (var os = 0; os < oValid.length; os++) {
+          var orw = oValid[os];
+          day.openingItems.push({
+            id: "o_" + Date.now() + "_" + os + "_" + Math.floor(Math.random() * 1000),
+            party: oName,
+            cell: oCell,
+            addr: oAddr,
+            name: orw.name,
+            qty: orw.qty,
+            rate: orw.rate,
+            amount: orw.amount
+          });
+        }
+        showToast(oValid.length === 1 ? "Opening stock saved" : oValid.length + " opening stock items saved");
+      }
+      day.openingStock = sumEntries(day.openingItems).qty;
+      elInputOpenName.value = "";
+      elInputOpenCell.value = "";
+      elInputOpenAddr.value = "";
+      resetOpenItemRows();
+      saveStore();
+      renderPreview();
+      refreshAll();
     } else {
       var party = (elInputPartyName.value || "").trim();
       var pCell = (elInputPartyCell.value || "").trim();
@@ -3587,6 +4093,7 @@
 
   elP2ModeSale.addEventListener("click", function () { setMode("sale", true); });
   elP2ModePur.addEventListener("click", function () { setMode("purchase", true); });
+  elP2ModeOpen.addEventListener("click", function () { setMode("opening", true); });
   elP2ModeSale.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setMode("sale", true); } });
   elP2ModePur.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setMode("purchase", true); } });
 
@@ -3600,10 +4107,43 @@
   elAddEntryBtn.addEventListener("click", submitEntry);
   elAddPurBtn.addEventListener("click", submitEntry);
   elAddPurRowBtn.addEventListener("click", function () {
-    var nr = createPurItemRow("", "", "");
+    var nr = createBillRow(elPurItemsContainer, "", "", "", false);
     renderPreview();
     var p = nr.querySelector(".pi-prod");
     if (p) p.focus();
+  });
+  elAddOpenRowBtn.addEventListener("click", function () {
+    var nr = createBillRow(elOpenItemsContainer, "", "", "", true);
+    renderPreview();
+    var p = nr.querySelector(".pi-prod");
+    if (p) p.focus();
+  });
+  elOpenItemsContainer.addEventListener("input", renderPreview);
+  elOpenItemsContainer.addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".pg-del-btn");
+    if (!btn || btn.disabled) return;
+    var row = btn.closest("tr");
+    if (row && elOpenItemsContainer.querySelectorAll("tr").length > 1) {
+      row.remove();
+      renumberBillRows(elOpenItemsContainer, true);
+      renderPreview();
+    }
+  });
+  elAddOpenBtn.addEventListener("click", submitEntry);
+  elResetOpenAutoBtn.addEventListener("click", function () {
+    var day = getDay(selectedDate);
+    if (day.closed) return;
+    openConfirm("Reset Opening Stock to Auto?", "Clears manual opening stock entries for this date and carries forward yesterday's closing balance.", "Reset", function () {
+      var d = ensureDay(selectedDate);
+      d.openingItems = [];
+      d.openingStock = null;
+      cleanupDayIfEmpty(selectedDate);
+      saveStore();
+      resetOpenItemRows();
+      renderPreview();
+      refreshAll();
+      showToast("Opening stock set to Auto");
+    });
   });
   elPurItemsContainer.addEventListener("input", function () {
     renderPreview();
@@ -3615,28 +4155,16 @@
     }
   });
   elPurItemsContainer.addEventListener("click", function (ev) {
-    var btn = ev.target.closest(".pi-del-btn");
+    var btn = ev.target.closest(".pg-del-btn");
     if (!btn || btn.disabled) return;
-    var row = btn.closest(".pur-item-row");
-    if (row && elPurItemsContainer.querySelectorAll(".pur-item-row").length > 1) {
+    var row = btn.closest("tr");
+    if (row && elPurItemsContainer.querySelectorAll("tr").length > 1) {
       row.remove();
-      updatePurRowDelButtons();
+      renumberBillRows(elPurItemsContainer, false);
       renderPreview();
     }
   });
-  elInputOpeningStock.addEventListener("input", function () {
-    if (getDay(selectedDate).closed) return;
-    var day = ensureDay(selectedDate);
-    var raw = (elInputOpeningStock.value || "").trim();
-    if (raw === "") {
-      day.openingStock = null;
-    } else {
-      day.openingStock = Math.max(0, parseNum(raw));
-    }
-    cleanupDayIfEmpty(selectedDate);
-    saveStore();
-    refreshAll();
-  });
+
   elInputPartyName.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); var fp = elPurItemsContainer.querySelector(".pi-prod"); if (fp) fp.focus(); } });
   function autoFillPartyDetails() {
     var typed = (elInputPartyName.value || "").trim().toLowerCase();
@@ -3676,18 +4204,23 @@
     var act = btn.getAttribute("data-act");
     var idx = parseInt(btn.getAttribute("data-idx"), 10);
     if (isNaN(idx)) return;
+    var mode = btn.getAttribute("data-mode") === "opening" ? "opening" : "purchase";
     if (act === "edit") {
-      startEdit("purchase", idx);
+      startEdit(mode, idx);
     } else if (act === "del") {
       var d = ensureDay(selectedDate);
       if (d.closed) { showToast("Reopen day first to delete entries"); return; }
+      var arr = mode === "opening" ? d.openingItems : d.purchases;
+      if (!arr[idx]) return;
       if (editingIndex === idx) cancelEdit();
       else if (editingIndex > idx) editingIndex--;
-      d.purchases.splice(idx, 1);
+      arr.splice(idx, 1);
+      if (mode === "opening") d.openingStock = d.openingItems.length > 0 ? sumEntries(d.openingItems).qty : null;
       cleanupDayIfEmpty(selectedDate);
       saveStore();
+      syncPartySuggestions();
       refreshAll();
-      showToast("Purchase entry deleted");
+      showToast(mode === "opening" ? "Opening stock row deleted" : "Purchase entry deleted");
     }
   });
 
