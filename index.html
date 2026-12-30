@@ -1900,6 +1900,81 @@
     }
   }
 
+
+  /* Daily Google Drive Backup Bar */
+  .backup-bar {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+    border: 1.5px solid #bfdbfe;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .backup-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .backup-title {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .backup-status {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .backup-status.done {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .backup-btns {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 7px;
+  }
+  .btn-drive-backup {
+    background: linear-gradient(135deg, #1d4ed8 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
+  }
+  .btn-drive-backup:active { transform: scale(0.98); }
+  .btn-drive-restore {
+    background: #ffffff;
+    color: #1e3a8a;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 40px;
+  }
+
 </style>
 </head>
 <body>
@@ -2049,6 +2124,25 @@
         <button type="button" class="btn btn-wa" id="shareWaBtn">WhatsApp</button>
         <button type="button" class="btn btn-wabiz" id="shareWaBizBtn">WA Business</button>
         <button type="button" class="btn btn-copy" id="copyBtn">Copy Text</button>
+      </div>
+
+      <div class="backup-bar" aria-label="Daily Google Drive Backup">
+        <div class="backup-head">
+          <div class="backup-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Daily Backup (Google Drive)
+          </div>
+          <span class="backup-status" id="backupStatusBadge">Not backed up today</span>
+        </div>
+        <div class="backup-btns">
+          <button type="button" class="btn-drive-backup" id="driveBackupBtn">Backup to Drive</button>
+          <button type="button" class="btn-drive-restore" id="driveRestoreBtn">Restore File</button>
+          <input type="file" id="driveRestoreInput" accept=".json,application/json" style="display:none;">
+        </div>
+        <div style="font-size:0.68rem;font-weight:700;color:#475569;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <span>Saves all Sales, Purchase, Opening Stock &amp; Ledger</span>
+          <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:800;text-decoration:none;">Open Drive &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -5045,6 +5139,144 @@
   if (autoClosedCount > 0) {
     showToast(autoClosedCount + " past " + (autoClosedCount === 1 ? "day" : "days") + " auto-closed");
   }
+
+  // Daily Backup to Google Drive (via Native Share Sheet on Mobile or Dated JSON Download)
+  var BACKUP_META_KEY = "avg_purchase_last_backup_v1";
+  var elDriveBackupBtn = document.getElementById("driveBackupBtn");
+  var elDriveRestoreBtn = document.getElementById("driveRestoreBtn");
+  var elDriveRestoreInput = document.getElementById("driveRestoreInput");
+  var elBackupStatusBadge = document.getElementById("backupStatusBadge");
+
+  function renderBackupStatus() {
+    if (!elBackupStatusBadge) return;
+    var raw = null;
+    try { raw = localStorage.getItem(BACKUP_META_KEY); } catch (e) {}
+    if (!raw) {
+      elBackupStatusBadge.textContent = "Not backed up yet";
+      elBackupStatusBadge.className = "backup-status";
+      return;
+    }
+    var ts = parseInt(raw, 10);
+    if (!ts || isNaN(ts)) {
+      elBackupStatusBadge.textContent = "Not backed up yet";
+      elBackupStatusBadge.className = "backup-status";
+      return;
+    }
+    var d = new Date(ts);
+    var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    var isToday = iso === getTodayISO();
+    elBackupStatusBadge.textContent = (isToday ? "Backed up today " : "Last: " + formatShortDate(iso) + " ") + formatTimeStamp(ts);
+    elBackupStatusBadge.className = "backup-status" + (isToday ? " done" : "");
+  }
+
+  function downloadBackupFile(filename, content) {
+    var blob = new Blob([content], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 300);
+  }
+
+  if (elDriveBackupBtn) {
+    elDriveBackupBtn.addEventListener("click", function () {
+      var payload = {
+        app: "Vijaya_Agencies_Sales_Purchase_Calc",
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        date: getTodayISO(),
+        daysStore: daysStore,
+        partyPayments: partyPayments,
+        quickItems: quickItems
+      };
+      var jsonStr = JSON.stringify(payload, null, 2);
+      var fname = "Vijaya_Agencies_Backup_" + getTodayISO() + ".json";
+      var markDone = function () {
+        try { localStorage.setItem(BACKUP_META_KEY, String(Date.now())); } catch (e) {}
+        renderBackupStatus();
+      };
+
+      if (navigator.share && typeof File !== "undefined") {
+        try {
+          var fileObj = new File([jsonStr], fname, { type: "application/json" });
+          if (!navigator.canShare || navigator.canShare({ files: [fileObj] })) {
+            navigator.share({
+              title: fname,
+              text: "Daily Sales, Purchase & Ledger Backup (" + formatDisplayDate(getTodayISO()) + ")",
+              files: [fileObj]
+            }).then(function () {
+              markDone();
+              showToast("Backup ready! Save it to Google Drive");
+            }).catch(function (err) {
+              if (err && err.name === "AbortError") return;
+              downloadBackupFile(fname, jsonStr);
+              markDone();
+              showToast("Downloaded " + fname + " — upload to Drive");
+            });
+            return;
+          }
+        } catch (e) {}
+      }
+
+      downloadBackupFile(fname, jsonStr);
+      markDone();
+      showToast("Downloaded " + fname + " — upload to Google Drive");
+    });
+  }
+
+  if (elDriveRestoreBtn && elDriveRestoreInput) {
+    elDriveRestoreBtn.addEventListener("click", function () {
+      elDriveRestoreInput.value = "";
+      elDriveRestoreInput.click();
+    });
+    elDriveRestoreInput.addEventListener("change", function () {
+      var file = elDriveRestoreInput.files && elDriveRestoreInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          var data = JSON.parse(String(ev.target.result || "{}"));
+          if (!data || typeof data.daysStore !== "object") {
+            showToast("Invalid backup file");
+            return;
+          }
+          openConfirm(
+            "Restore Backup?",
+            "Replace current data with backup from " + (data.date || "this file") + "?",
+            "Restore",
+            function () {
+              daysStore = data.daysStore || {};
+              if (Array.isArray(data.partyPayments)) {
+                partyPayments = data.partyPayments;
+                savePartyPayments();
+              }
+              if (Array.isArray(data.quickItems)) {
+                quickItems = data.quickItems;
+                saveQuickItems();
+                renderQuickChips();
+              }
+              saveStore();
+              syncPartySuggestions();
+              cancelEdit();
+              refreshAll();
+              showToast("Backup restored successfully");
+            }
+          );
+        } catch (err) {
+          showToast("Could not read backup file");
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  renderBackupStatus();
+
 })();
 </script>
 
